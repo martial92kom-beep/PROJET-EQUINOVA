@@ -1,0 +1,224 @@
+body{
+    background:#dfefff;
+    font-family:Arial;
+}
+
+.container{
+    width:500px;
+    height:850px;
+    margin:auto;
+    border:none;
+    border-radius:20px;
+    background:#F8FAFC;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08)
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    width:120px;
+}
+
+.timer{
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    border-radius:12px;
+    padding:10px 15px;
+    color:#1E293B;
+    font-weight:bold;
+}
+
+.avatar{
+    margin-top:20px;
+    text-align:center;
+    font-size:120px;
+    filter:drop-shadow(0 0 15px rgba(6,182,212,0.35));
+}
+
+.question-box{
+    background:white;
+    border:2px solid #067E93;
+    border-radius:15px;
+    padding:15px;
+    margin-top:20px;
+    text-align:center;
+    color:#1E293B;
+    font-size:18px;
+}
+.buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#1E293B;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#EEF2FF;
+}
+
+/* Main action button */
+.login{
+    display:block;
+    margin:auto;
+    margin-top:20px;
+    background:#4F46E5;
+    color:white;
+    font-weight:bold;
+    padding:12px 24px;
+}
+
+.login:hover{
+    background:#4338CA;
+}
+
+.bottom{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+.access{
+    display:block;
+    margin:auto;
+    margin-top:20px;
+    background:#4F46E5;
+    color:white;
+    font-weight:bold;
+    padding:12px 24px;
+}
+
+.access:hover{
+    background:#4338CA;
+}
+
+.bottom{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Emergency button */
+.sos{
+    background:#DC2626;
+    color:white;
+    font-weight:bold;
+    width:90px;
+    height:90px;
+}
+
+.sos:hover{
+    background:#B91C1C;
+}
+
+/* QR card */
+.qr{
+    background:white;
+    border:1px solid #E2E8F0;
+    border-radius:16px;
+    width:120px;
+    height:120px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Logout button */
+.end{
+    background:white;
+    color:#1E293B;
+    border:1px solid #E2E8F0;
+    padding:12px 20px;
+}
+
+.end:hover{
+    background:#F1F5F9;
+}
+.login-container{
+    width:700px;
+    margin:auto;
+    margin-top:50px;
+    padding:40px;
+    background:#F8FAFC;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.login-form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.login-form input{
+    padding:12px;
+    border:1px solid #E2E8F0;
+    border-radius:12px;
+}
+
+.login-form button{
+    background:#4F46E5;
+    color:white;
+}
+
+
+
+
+
+
+.end{
+    background:white;
+    color:#1E293B;
+    border:1px solid #E2E8F0;
+    padding:12px 20px;
+}
+
+.end:hover{
+    background:#F1F5F9;
+}
+.access-container{
+    width:700px;
+    margin:auto;
+    margin-top:50px;
+    padding:40px;
+    background:#F8FAFC;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.access-form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.access-form input{
+    padding:12px;
+    border:1px solid #E2E8F0;
+    border-radius:12px;
+}
+
+.access-form button{
+    background:#4F46E5;
+    color:white;
+}
