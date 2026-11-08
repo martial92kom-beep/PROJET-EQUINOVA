@@ -17,7 +17,7 @@ Le logiciel sera intégré à une installation holographique Inova HoloProtech e
 
 | Dossier | Responsable | Sous-système |
 |---|---|---|
-| `interface-utilisateur/` | Martial | Interface utilisateur |
+| `interface-utilisateur/` | Martial et mariem | Interface utilisateur |
 | `ia-traitement/` | Félix | IA et traitement |
 | `communication/` | Jad | Méthodes de communication |
 | `affichage/` | Estelle | Affichage |
