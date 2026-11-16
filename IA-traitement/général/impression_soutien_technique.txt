@@ -1,0 +1,4 @@
+Université d'Ottawa - Services d'impression et soutien technique :
+- Impression sur le campus (système uoPrint) : Les étudiants peuvent imprimer, numériser ou photocopier des documents dans les bibliothèques (Morisset, Fauteux, etc.) et les laboratoires informatiques en utilisant leur carte d'étudiant rechargée (fonds d'impression uoPrint) ou via les imprimantes sans fil du réseau universitaire.
+- Salles informatiques et laboratoires : Des postes informatiques en libre-service équipés de logiciels spécialisés (CAO, programmation, suites bureautiques) sont accessibles dans les pavillons principaux (SITE, CBY, Desmarais, CRX).
+- Centre de service TI : Situé sur le campus, il offre du soutien technique en personne ou en ligne pour réinitialiser les mots de passe uoZone, configurer le Wi-Fi (uowifi) ou régler des problèmes de compte institutionnel.

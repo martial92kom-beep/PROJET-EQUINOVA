@@ -1,0 +1,5 @@
+Université d'Ottawa - Services informatiques et portails (uoZone, Brightspace, Wi-Fi) :
+- uoZone : Le portail étudiant officiel de l'uOttawa. Il permet de consulter son horaire de cours, ses notes, son compte financier, de modifier son inscription et de demander des attestations.
+- Brightspace : La plateforme d'apprentissage en ligne utilisée pour les cours. C'est là que les professeurs publient les syllabus, les notes de cours, les devoirs et les quiz.
+- Connexion Wi-Fi sur le campus : Le réseau sans fil principal pour les étudiants et le personnel est "uowifi" (ou "eduroam"). L'authentification se fait à l'aide de l'adresse courriel de l'université (@uottawa.ca) et du mot de passe uoZone.
+- Support technique : Le Service des technologies de l'information (TI) offre de l'aide en cas de problème de compte ou de mot de passe (situé traditionnellement près de la bibliothèque Morisset ou joignable en ligne).
