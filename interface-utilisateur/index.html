@@ -1,70 +1,110 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Prototype INNOVA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVA - uOttawa</title>
+
+    <!-- Police Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <div class="header">
-        <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/3/37/Universit%C3%A9_d%27Ottawa.svg/600px-Universit%C3%A9_d%27Ottawa.svg.png"
-             class="logo">
+        <!-- TIMER : reste en haut -->
+        <header class="header">
+            <div class="logo">
+                <h2>uOttawa</h2>
+            </div>
 
-        <div class="timer">
-            ⏱ 03:45
-        </div>
+            <div class="timer">
+                <i class="fa-regular fa-clock"></i>
+                <span>03:45</span>
+            </div>
+        </header>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- AVATAR -->
+            <div class="avatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+
+            <!-- QUESTION -->
+            <div class="question-box">
+                <p>Posez-moi une question</p>
+            </div>
+
+            <!-- CHOIX AVATAR ET LANGUE -->
+            <div class="buttons">
+
+                <button class="choice-button">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    Choisir l'avatar
+                </button>
+
+                <button class="choice-button">
+                    <i class="fa-solid fa-globe"></i>
+                    FR
+                </button>
+
+                <button class="choice-button">
+                    <i class="fa-solid fa-globe"></i>
+                    EN
+                </button>
+
+            </div>
+
+            <!-- ACCÈS RAPIDE ET CONNEXION -->
+            <div class="access-login">
+
+                <button class="secondary-button" onclick="ouvrirLiens()">
+                    <i class="fa-solid fa-bolt"></i>
+                    Accès rapide
+                </button>
+
+                <!--<button class="secondary-button" onclick="ouvrirConnexion()">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Se connecter
+                </button>-->
+
+            </div>
+
+            <!-- SOS, QR CODE ET FIN DE SESSION -->
+            <div class="bottom">
+
+                <button class="bottom-action sos">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>SOS</span>
+                </button>
+
+                <button class="bottom-action qr">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>QR CODE</span>
+                </button>
+
+                <button class="bottom-action end" onclick="terminerSession()">
+                    <i class="fa-solid fa-power-off"></i>
+                    <span>Fin session</span>
+                </button>
+
+            </div>
+
+        </main>
+
     </div>
 
-    <div class="avatar">
-        🤖
-    </div>
-
-    <div class="question-box">
-        Posez-moi une question
-    </div>
-
-    <div class="buttons">
-
-        <button>Choisir l'avatar</button>
-
-        <button>FR</button>
-
-        <button>EN</button>
-
-    </div>
-    <button class="access" onclick="ouvrirLiens()">
-        Accès rapide
-    </button>
-
-    <button class="login" onclick="ouvrirConnexion()">
-        Se connecter
-    </button>
-
-    <div class="bottom">
-
-        <button class="sos">
-            SOS
-        </button>
-
-        <div class="qr">
-            QR CODE
-        </div>
-
-        <button class="end">
-            Fin session
-        </button>
-
-    </div>
-
-</div>
-
-<script src="index.js"></script>
+    <script src="index.js"></script>
 
 </body>
 </html>
