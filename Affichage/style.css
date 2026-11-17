@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #d9d3a8; overflow: hidden; }
+
+.stage {
+  position: relative;
+  height: 100vh;
+  aspect-ratio: 313 / 444;
+  max-width: 100vw;
+  margin: 0 auto;
+  background: #d9d3a8;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: calc(100vh / 44);
+}
+
+.layer { position: absolute; display: block; pointer-events: none; }
+
+/* Back to front */
+.papers { z-index: 1; left: 38%; top: 53%; width: 58%; transform: rotate(-12deg); }
+
+/* BIGGER BED: width went from 90% to 100% */
+.bed    { z-index: 2; left: -10%; top: 8%; width: 110%; }
+
+/* Phone: smaller than the bed, resting on the bed's lower right.
+   multiply removes the white box without touching the other layers. */
+.phone  { z-index: 4; left: 55%; top: 60%; width: 15%;
+          transform: rotate(18deg); transform-origin: 73% 50%;
+          mix-blend-mode: multiply; }
+
+/* Avatar centered on the bed */
+model-viewer {
+  position: absolute; z-index: 5;
+  left: 4%; top: 3%;
+  width: 80%; height: 75%;
+  background: transparent;
+  --poster-color: transparent;
+}
+
+.title {
+  position: absolute; z-index: 6; left: 3%; top: 1%; margin: 0;
+  font-size: 3em; color: #8f001a;
+}
+
+.notif {
+  position: absolute; z-index: 7; left: 50%; top: 50%;
+  width: 45%; padding: .6em .9em;
+  font-size: 1.1em; line-height: 1.3; text-align: center;
+  background: #e4e9f2; border-radius: 1em;
+  box-shadow: 0 .2em .6em #0003;
+}
+.badge {
+  position: absolute; top: -.6em; right: -.4em;
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: #e0312d; color: #fff; font-size: .9em;
+  display: grid; place-items: center;
+}
+
+.cta {
+  position: absolute; z-index: 6; left: 3%; bottom: 2%; margin: 0;
+  font-size: 1.9em; font-weight: bold; line-height: 1.25; color: #8f001a;
+}
+.hand {
+  position: absolute; z-index: 8; right: 3%; bottom: 3%; width: 7%;
+  animation: tap 1.2s ease-in-out infinite;
+}
+@keyframes tap { 50% { transform: translate(-.4em, -.4em) scale(.92); } }
