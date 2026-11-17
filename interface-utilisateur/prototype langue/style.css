@@ -1,0 +1,76 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #171C26;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.conteneur {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px;
+    text-align: center;
+}
+
+.zone-langue {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 80px;
+}
+
+#bouton-langue {
+    background-color: #A71930;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#bouton-langue:hover {
+    background-color: #861427;
+}
+
+#bouton-langue:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+#message {
+    font-size: 23px;
+    margin-bottom: 45px;
+}
+
+#question {
+    font-size: 20px;
+    background-color: #293243;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .conteneur {
+        padding: 20px;
+    }
+
+    .zone-langue {
+        margin-bottom: 50px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
