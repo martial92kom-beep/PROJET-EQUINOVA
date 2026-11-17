@@ -1,0 +1,168 @@
+body{
+    background:black;
+    color:white;
+
+    font-family:Arial, sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    height:100vh;
+
+    overflow:hidden;
+}
+
+.hidden{
+    display:none;
+}
+
+.sos-container{
+    position:relative;
+    width:260px;
+    height:260px;
+}
+
+svg{
+    position:absolute;
+    top:0;
+    left:0;
+
+    transform:rotate(-90deg);
+}
+
+.background-ring{
+    fill:none;
+    stroke:#444;
+    stroke-width:12;
+}
+
+.progress-ring{
+    fill:none;
+    stroke:#00ff99;
+    stroke-width:12;
+    stroke-linecap:round;
+}
+
+#sosButton{
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    left:40px;
+    top:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:red;
+
+    color:white;
+
+    font-size:48px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+#menuScreen,
+#infoScreen{
+    text-align:center;
+}
+
+#menuScreen button,
+#infoScreen button{
+    display:block;
+
+    width:300px;
+
+    margin:10px auto;
+
+    padding:15px;
+
+    font-size:18px;
+}
+
+#confirmPopup{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.8);
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+#popupBox{
+
+    background:#222;
+
+    width:450px;
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+#popupBox h2{
+
+    color:red;
+
+    margin-top:0;
+}
+
+#popupButtons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    margin-top:25px;
+}
+
+#cancelButton,
+#confirmButton{
+
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    color:white;
+}
+
+#cancelButton{
+
+    background:#666;
+}
+
+#confirmButton{
+
+    background:red;
+}

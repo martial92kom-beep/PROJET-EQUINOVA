@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuteur de session</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="startScreen">
+
+        <h1>Appuyez n'importe où pour commencer</h1>
+
+    </div>
+
+    <div id="sessionScreen">
+
+        <div id="topBar">
+
+            <div id="progressContainer">
+                <div id="progressBar"></div>
+            </div>
+
+            <div id="timer">
+                3:00
+            </div>
+
+        </div>
+
+        <button id="endButton">
+            Terminer la session
+        </button>
+
+    </div>
+
+    <div id="confirmPopup">
+
+        <div id="popupBox">
+
+            <h2>Terminer la session ?</h2>
+
+            <p>
+                Voulez-vous vraiment quitter la session ?
+            </p>
+
+            <div id="popupButtons">
+
+                <button id="cancelExit">
+                    Annuler
+                </button>
+
+                <button id="confirmExit">
+                    Confirmer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

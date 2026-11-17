@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Conversation transférée</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            padding:40px;
+            background:#f4f4f4;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        #conversationBox{
+
+            background:white;
+
+            padding:20px;
+
+            border-radius:10px;
+
+            white-space:pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Conversation transférée</h1>
+
+    <div id="conversationBox"></div>
+
+    <script>
+
+        const conversation =
+            localStorage.getItem("conversation");
+
+        document
+            .getElementById("conversationBox")
+            .textContent =
+            conversation;
+
+    </script>
+
+</body>
+
+</html>

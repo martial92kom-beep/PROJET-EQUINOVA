@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="startScreen">
+
+        <div class="sos-container">
+
+            <svg width="260" height="260">
+
+                <circle
+                    class="background-ring"
+                    cx="130"
+                    cy="130"
+                    r="110">
+                </circle>
+
+                <circle
+                    id="progressRing"
+                    class="progress-ring"
+                    cx="130"
+                    cy="130"
+                    r="110">
+                </circle>
+
+            </svg>
+
+            <button id="sosButton">
+                SOS
+            </button>
+
+        </div>
+
+        <p>Maintiens pendant 3 secondes</p>
+
+    </div>
+
+    <div id="menuScreen" class="hidden">
+
+        <h1>Services d'urgence</h1>
+
+        <button onclick="confirmService('Police')">
+            Police
+        </button>
+
+        <button onclick="confirmService('Ambulance')">
+            Ambulance
+        </button>
+
+        <button onclick="confirmService('Sécurité du campus')">
+            Sécurité du campus
+        </button>
+
+        <button onclick="confirmService('Aide générale')">
+            Aide générale
+        </button>
+
+    </div>
+
+    <div id="infoScreen" class="hidden">
+
+        <h1 id="serviceName"></h1>
+
+        <p id="servicePhone"></p>
+
+        <p id="serviceLocation"></p>
+
+        <button onclick="resetSystem()">
+            Retour à SOS
+        </button>
+
+    </div>
+
+    <div id="confirmPopup">
+
+        <div id="popupBox">
+
+            <h2>Confirmation</h2>
+
+            <p id="confirmText"></p>
+
+            <div id="popupButtons">
+
+                <button id="cancelButton">
+                    Annuler
+                </button>
+
+                <button id="confirmButton">
+                    Confirmer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
