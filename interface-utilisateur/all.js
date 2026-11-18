@@ -1,14 +1,7 @@
-
 // ============================================
 // PROJET EQUINOVA
 // Connexion des fonctions de l'interface
 // ============================================
-
-
-// Ouvrir la page de connexion
-// function ouvrirConnexion() {
-//     window.location.href = "connexion.html";
-// }
 
 
 // Ouvrir la page des accès rapides
@@ -81,5 +74,107 @@ document.addEventListener("DOMContentLoaded", function () {
         boutonQR.addEventListener("click", ouvrirQRCode);
 
     }
+
+});
+
+
+// ============================================
+// CONNEXION AU MODULE DE COMMUNICATION DE JAD
+// ============================================
+
+const communicationURL = "http://127.0.0.1:5173";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const frame = document.getElementById("communication-frame");
+
+    const bouton = document.getElementById("ouvrir-communication");
+
+    if (!frame || !bouton) return;
+
+
+    // Synchronisation de la langue FR/EN
+    const synchroniser = () => {
+
+        frame.contentWindow?.postMessage({
+
+            type: "innova:language",
+
+            langue: document.documentElement.lang
+
+        }, communicationURL);
+
+    };
+
+
+    // Afficher ou masquer le module de communication
+    bouton.addEventListener("click", () => {
+
+        frame.hidden = !frame.hidden;
+
+        bouton.setAttribute(
+            "aria-expanded",
+            String(!frame.hidden)
+        );
+
+        if (!frame.hidden && !frame.hasAttribute("src")) {
+
+            frame.src = communicationURL + "/?embedded=1";
+
+        } else if (!frame.hidden) {
+
+            synchroniser();
+
+        }
+
+    });
+
+
+    // Synchroniser la langue au chargement
+    frame.addEventListener("load", synchroniser);
+
+
+    // Synchroniser après un changement FR/EN
+    document.addEventListener(
+        "langueChangee",
+        synchroniser
+    );
+
+
+    // Recevoir les messages du module de Jad
+    window.addEventListener("message", event => {
+
+        if (
+            event.origin !== communicationURL ||
+            event.source !== frame.contentWindow
+        ) return;
+
+
+        if (event.data?.type === "innova:ready") {
+
+            synchroniser();
+
+        }
+
+
+        // Préparation de la connexion avec l'IA de Félix
+        if (
+            event.data?.type === "innova:message" &&
+            typeof event.data.message?.text === "string"
+        ) {
+
+            window.dispatchEvent(
+
+                new CustomEvent("innova:message", {
+
+                    detail: event.data.message
+
+                })
+
+            );
+
+        }
+
+    });
 
 });
