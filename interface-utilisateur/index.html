@@ -14,14 +14,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Dictionnaire global FR/EN -->
+    <script src="langue.js" defer></script>
+
 </head>
 
 <body>
 
     <div class="container">
 
-        <!-- TIMER : reste en haut -->
+        <!-- TIMER -->
         <header class="header">
+
             <div class="logo">
                 <h2>uOttawa</h2>
             </div>
@@ -30,6 +35,7 @@
                 <i class="fa-regular fa-clock"></i>
                 <span>03:45</span>
             </div>
+
         </header>
 
         <!-- CONTENU PRINCIPAL -->
@@ -40,43 +46,67 @@
                 <i class="fa-solid fa-user-astronaut"></i>
             </div>
 
-            <!-- QUESTION -->
+            <!-- COMMUNICATION : CLAVIER ET MICROPHONE -->
             <div class="question-box">
-                <p>Posez-moi une question</p>
+
+                <button
+                    id="ouvrir-communication"
+                    type="button"
+                    class="secondary-button"
+                    style="width:100%"
+                    aria-expanded="false">
+
+                    <i class="fa-solid fa-keyboard"></i>
+                    Posez-moi une question
+
+                </button>
+
+                <iframe
+                    id="communication-frame"
+                    title="Communication"
+                    allow="microphone"
+                    hidden
+                    data-no-translate
+                    style="width:100%;height:680px;border:0;margin-top:12px;border-radius:12px;background:white">
+                </iframe>
+
             </div>
 
             <!-- CHOIX AVATAR ET LANGUE -->
             <div class="buttons">
 
                 <button class="choice-button">
+
                     <i class="fa-solid fa-user-astronaut"></i>
                     Choisir l'avatar
+
                 </button>
 
-                <button class="choice-button">
-                    <i class="fa-solid fa-globe"></i>
-                    FR
-                </button>
+                <!-- BOUTON UNIQUE FR/EN -->
+                <button
+                    class="choice-button"
+                    id="bouton-langue"
+                    type="button"
+                    aria-label="Switch to English">
 
-                <button class="choice-button">
                     <i class="fa-solid fa-globe"></i>
-                    EN
+                    FR / EN
+
                 </button>
 
             </div>
 
-            <!-- ACCÈS RAPIDE ET CONNEXION -->
+            <!-- ACCÈS RAPIDE -->
             <div class="access-login">
 
-                <button class="secondary-button" onclick="ouvrirLiens()">
+                <button
+                    class="secondary-button"
+                    onclick="ouvrirLiens()">
+
                     <i class="fa-solid fa-bolt"></i>
                     Accès rapide
-                </button>
 
-                <!--<button class="secondary-button" onclick="ouvrirConnexion()">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    Se connecter
-                </button>-->
+                </button>
 
             </div>
 
@@ -84,18 +114,26 @@
             <div class="bottom">
 
                 <button class="bottom-action sos">
+
                     <i class="fa-solid fa-triangle-exclamation"></i>
                     <span>SOS</span>
+
                 </button>
 
                 <button class="bottom-action qr">
+
                     <i class="fa-solid fa-qrcode"></i>
                     <span>QR CODE</span>
+
                 </button>
 
-                <button class="bottom-action end" onclick="terminerSession()">
+                <button
+                    class="bottom-action end"
+                    onclick="terminerSession()">
+
                     <i class="fa-solid fa-power-off"></i>
                     <span>Fin session</span>
+
                 </button>
 
             </div>
@@ -104,7 +142,8 @@
 
     </div>
 
-    <script src="index.js"></script>
+    <!-- FONCTIONS DE L'INTERFACE PRINCIPALE -->
+    <script src="all.js"></script>
 
 </body>
 </html>
