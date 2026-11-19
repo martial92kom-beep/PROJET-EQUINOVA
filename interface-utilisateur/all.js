@@ -1,10 +1,31 @@
+
 // ============================================
 // PROJET EQUINOVA
-// Connexion des fonctions de l'interface
+// INTEGRATION DES SOUS-SYSTEMES
 // ============================================
 
 
-// Ouvrir la page des accès rapides
+// ============================================
+// 1. TRADUCTION CENTRALE FR/EN
+// ============================================
+
+function traduire(message) {
+
+    if (typeof window.traduireTexte === "function") {
+
+        return window.traduireTexte(message);
+
+    }
+
+    return message;
+
+}
+
+
+// ============================================
+// 2. ACCES RAPIDE DE MARIEM
+// ============================================
+
 function ouvrirLiens() {
 
     window.location.href = "LiensAccessRapide.html";
@@ -12,89 +33,926 @@ function ouvrirLiens() {
 }
 
 
-// Ouvrir le sous-système SOS
-function ouvrirSOS() {
+// ============================================
+// 3. MINUTERIE DE THOMAS
+// ============================================
 
-    window.location.href =
-        "../Sécurité et services/SOS button/index.html";
+const timerDisplay = document.getElementById("timer");
+
+const progressBar = document.getElementById("progressBar");
+
+const totalTime = 180;
+
+let remainingTime = totalTime;
+
+let timer = null;
+
+let sessionActive = false;
+
+let sessionDeadline = 0;
+
+
+// Demarrer la session
+function startSession() {
+
+    if (sessionActive) return;
+
+    sessionActive = true;
+
+    remainingTime = totalTime;
+
+    sessionDeadline = Date.now() + totalTime * 1000;
+
+    updateDisplay();
+
+    clearInterval(timer);
+
+    timer = setInterval(function () {
+
+        remainingTime = Math.max(
+            0,
+            Math.ceil((sessionDeadline - Date.now()) / 1000)
+        );
+
+        updateDisplay();
+
+        if (remainingTime <= 0) {
+
+            resetToStart();
+
+            alert(
+
+                traduire(
+                    "Votre temps est écoulé. Votre session est terminée."
+                )
+
+            );
+
+        }
+
+    }, 1000);
 
 }
 
 
-// Ouvrir le sous-système QR Code
-function ouvrirQRCode() {
+// Mettre a jour la minuterie
+function updateDisplay() {
 
-    window.location.href =
-        "../Sécurité et services/QR code/index.html";
+    const minutes = Math.floor(remainingTime / 60);
 
-}
+    const seconds = remainingTime % 60;
 
+    timerDisplay.textContent =
 
-// Terminer la session
-function terminerSession() {
+        minutes + ":" + String(seconds).padStart(2, "0");
 
-    const langue = document.documentElement.lang;
+    const percent = (remainingTime / totalTime) * 100;
 
-    const messageConfirmation = langue === "en"
-        ? "Are you sure you want to end your session?"
-        : "Voulez-vous vraiment terminer votre session ?";
+    progressBar.style.width = percent + "%";
 
-    const messageFin = langue === "en"
-        ? "Your session has ended. Thank you for using INNOVA!"
-        : "Votre session est terminée. Merci d'avoir utilisé INNOVA !";
+    if (percent > 50) {
 
-    let confirmation = confirm(messageConfirmation);
+        progressBar.style.backgroundColor = "#2E9D59";
 
-    if (confirmation) {
+    } else if (percent > 25) {
 
-        alert(messageFin);
+        progressBar.style.backgroundColor = "#E5A000";
 
-        window.location.href = "index.html";
+    } else {
+
+        progressBar.style.backgroundColor = "#B91C1C";
 
     }
 
 }
 
 
-// Connexion des boutons SOS et QR Code
-document.addEventListener("DOMContentLoaded", function () {
+// Demarrer la minuterie a la premiere interaction
+document.querySelector(".main-content").addEventListener(
+    "click",
+    function (event) {
 
-    const boutonSOS = document.querySelector(".bottom-action.sos");
+        if (event.target.closest(".bottom-action.end")) {
 
-    const boutonQR = document.querySelector(".bottom-action.qr");
+            return;
 
-    if (boutonSOS) {
+        }
 
-        boutonSOS.addEventListener("click", ouvrirSOS);
-
-    }
-
-    if (boutonQR) {
-
-        boutonQR.addEventListener("click", ouvrirQRCode);
+        startSession();
 
     }
+);
+
+
+// ============================================
+// 4. HISTORIQUE DE LA CONVERSATION
+// ============================================
+
+let historiqueConversation = [];
+
+
+// Reception des questions transmises par Jad
+window.addEventListener("innova:message", function (event) {
+
+    const message = event.detail;
+
+    if (
+        !sessionActive ||
+        typeof message?.text !== "string"
+    ) return;
+
+    const texte = message.text.trim();
+
+    if (!texte) return;
+
+    historiqueConversation.push({
+
+        role: "Utilisateur",
+
+        text: texte
+
+    });
+
+});
+
+
+// Point de connexion reserve aux reponses de Felix
+window.addEventListener("innova:response", function (event) {
+
+    if (!sessionActive) return;
+
+    const reponse = event.detail;
+
+    if (typeof reponse?.text !== "string") return;
+
+    const texte = reponse.text.trim();
+
+    if (!texte) return;
+
+    historiqueConversation.push({
+
+        role: "Chatbot",
+
+        text: texte
+
+    });
 
 });
 
 
 // ============================================
-// CONNEXION AU MODULE DE COMMUNICATION DE JAD
+// 5. REINITIALISATION DE SESSION
+// ============================================
+
+function resetToStart() {
+
+    clearInterval(timer);
+
+    timer = null;
+
+    sessionActive = false;
+
+    sessionDeadline = 0;
+
+    remainingTime = totalTime;
+
+    historiqueConversation = [];
+
+    updateDisplay();
+
+    fermerQR();
+
+    fermerSOS();
+
+    document.getElementById(
+        "confirmPopup"
+    ).style.display = "none";
+
+
+    // Reinitialiser le module de communication de Jad
+
+    const frame = document.getElementById(
+        "communication-frame"
+    );
+
+    const bouton = document.getElementById(
+        "ouvrir-communication"
+    );
+
+    if (frame) {
+
+        frame.hidden = true;
+
+        frame.removeAttribute("src");
+
+    }
+
+    if (bouton) {
+
+        bouton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+
+    // Informer les autres sous-systemes
+    window.dispatchEvent(
+
+        new CustomEvent("innova:session-ended")
+
+    );
+
+}
+
+
+// ============================================
+// 6. FIN DE SESSION DE THOMAS
+// ============================================
+
+function terminerSession() {
+
+    document.getElementById(
+        "confirmPopup"
+    ).style.display = "flex";
+
+}
+
+
+// Annuler la fin de session
+document.getElementById("cancelExit").addEventListener(
+
+    "click",
+
+    function () {
+
+        document.getElementById(
+            "confirmPopup"
+        ).style.display = "none";
+
+    }
+
+);
+
+
+// Confirmer la fin de session
+document.getElementById("confirmExit").addEventListener(
+
+    "click",
+
+    function () {
+
+        resetToStart();
+
+        alert(
+
+            traduire(
+                "Votre session est terminée. Merci d'avoir utilisé INNOVA !"
+            )
+
+        );
+
+    }
+
+);
+
+
+// ============================================
+// 7. QR CODE DE THOMAS
+// ============================================
+
+let generationQR = 0;
+
+
+function ouvrirQR() {
+
+    document.getElementById(
+        "qrModal"
+    ).style.display = "flex";
+
+    generateQR();
+
+}
+
+
+function ouvrirQRCode() {
+
+    ouvrirQR();
+
+}
+
+
+function fermerQR() {
+
+    generationQR++;
+
+    document.getElementById(
+        "qrModal"
+    ).style.display = "none";
+
+    const canvas = document.getElementById("qrCanvas");
+
+    const contexte = canvas.getContext("2d");
+
+    contexte.clearRect(
+
+        0,
+        0,
+        canvas.width,
+        canvas.height
+
+    );
+
+}
+
+
+function generateQR() {
+
+    const generation = ++generationQR;
+
+    const canvas = document.getElementById("qrCanvas");
+
+    canvas.getContext("2d").clearRect(
+
+        0,
+        0,
+        canvas.width,
+        canvas.height
+
+    );
+
+
+    // Verifier si la conversation existe
+
+    if (historiqueConversation.length === 0) {
+
+        alert(
+
+            traduire("Aucune conversation à transférer.")
+
+        );
+
+        return;
+
+    }
+
+
+    // Recuperer les messages de la session actuelle
+
+    const conversation =
+
+        traduire("Conversation transférée").toUpperCase()
+
+        + "\n\n"
+
+        + historiqueConversation.map(message =>
+
+            traduire(message.role) + " :\n" + message.text
+
+        ).join("\n\n")
+
+        + "\n\n"
+
+        + traduire("Fin de la conversation.");
+
+
+    // Conserver le site de transfert cree par Thomas
+
+    const encodedConversation =
+
+        encodeURIComponent(conversation);
+
+    const url =
+
+        "https://thomasvm27.github.io/chatbot-conversation/?conversation="
+
+        + encodedConversation;
+
+
+    // Verifier la bibliotheque QR Code
+
+    if (typeof QRCode === "undefined") {
+
+        alert(
+
+            traduire(
+                "La bibliothèque QR Code n'est pas disponible. Vérifiez votre connexion Internet."
+            )
+
+        );
+
+        return;
+
+    }
+
+
+    // Generer le QR Code dans un canvas temporaire
+
+    const canvasTemporaire = document.createElement("canvas");
+
+    QRCode.toCanvas(
+
+        canvasTemporaire,
+
+        url,
+
+        {
+
+            width: 300
+
+        },
+
+        function (error) {
+
+            if (generation !== generationQR) return;
+
+            if (error) {
+
+                console.error(error);
+
+                alert(
+
+                    traduire(
+                        "Impossible de générer le code QR."
+                    )
+
+                );
+
+                return;
+
+            }
+
+            canvas.width = canvasTemporaire.width;
+
+            canvas.height = canvasTemporaire.height;
+
+            canvas.getContext("2d").drawImage(
+
+                canvasTemporaire,
+
+                0,
+
+                0
+
+            );
+
+        }
+
+    );
+
+}
+
+
+// ============================================
+// 8. SYSTEME SOS DE THOMAS
+// ============================================
+
+const sosButton = document.getElementById("sosButton");
+
+const startScreen = document.getElementById("startScreen");
+
+const menuScreen = document.getElementById("menuScreen");
+
+const infoScreen = document.getElementById("infoScreen");
+
+const sosModal = document.getElementById("sosModal");
+
+const sosConfirmPopup =
+
+    document.getElementById("sosConfirmPopup");
+
+const cancelButton =
+
+    document.getElementById("cancelButton");
+
+const confirmButton =
+
+    document.getElementById("confirmButton");
+
+const progressRing =
+
+    document.getElementById("progressRing");
+
+
+const radius = 110;
+
+const circumference = 2 * Math.PI * radius;
+
+progressRing.style.strokeDasharray = circumference;
+
+progressRing.style.strokeDashoffset = circumference;
+
+
+let holdStart;
+
+let holdInterval = null;
+
+let selectedService = "";
+
+let holdTriggered = false;
+
+
+// ============================================
+// 9. INFORMATIONS DES SERVICES
+// ============================================
+
+const services = {
+
+    "Police": {
+
+        Telephone: "911",
+
+        Emplacement:
+            "Services d'urgence du Service de police d'Ottawa"
+
+    },
+
+    "Ambulance": {
+
+        Telephone: "911",
+
+        Emplacement:
+            "Services médicaux d'urgence d'Ottawa"
+
+    },
+
+    "Sécurité du campus": {
+
+        Telephone: "613-562-5411",
+
+        Emplacement:
+            "Services de protection, 141 Louis-Pasteur, Université d'Ottawa"
+
+    },
+
+    "Aide générale": {
+
+        Telephone: "613-562-5700",
+
+        Emplacement:
+            "InfoService, Pavillon Tabaret, 550 rue Cumberland"
+
+    }
+
+};
+
+
+// ============================================
+// 10. CERCLE DE PROGRESSION SOS
+// ============================================
+
+function updateRing(percent) {
+
+    const offset =
+
+        circumference - (percent / 100) * circumference;
+
+    progressRing.style.strokeDashoffset = offset;
+
+}
+
+
+// Ouvrir la fenetre SOS
+function ouvrirSOS() {
+
+    sosModal.style.display = "flex";
+
+    resetSystem();
+
+}
+
+
+// Demarrer le maintien de trois secondes
+function startHold(event) {
+
+    event.preventDefault();
+
+    if (
+
+        holdInterval ||
+
+        startScreen.classList.contains("sos-hidden")
+
+    ) return;
+
+
+    holdTriggered = false;
+
+    holdStart = Date.now();
+
+    holdInterval = setInterval(function () {
+
+        const elapsed = Date.now() - holdStart;
+
+        const percent = Math.min(
+
+            (elapsed / 3000) * 100,
+
+            100
+
+        );
+
+        updateRing(percent);
+
+        if (elapsed >= 3000) {
+
+            clearInterval(holdInterval);
+
+            holdInterval = null;
+
+            holdTriggered = true;
+
+            startScreen.classList.add("sos-hidden");
+
+            menuScreen.classList.remove("sos-hidden");
+
+        }
+
+    }, 20);
+
+}
+
+
+// Annuler le maintien
+function cancelHold() {
+
+    if (holdInterval) {
+
+        clearInterval(holdInterval);
+
+        holdInterval = null;
+
+    }
+
+    if (!holdTriggered) {
+
+        updateRing(0);
+
+    }
+
+}
+
+
+// Evenements souris et ecran tactile
+
+sosButton.addEventListener(
+
+    "pointerdown",
+
+    startHold
+
+);
+
+sosButton.addEventListener(
+
+    "pointerup",
+
+    cancelHold
+
+);
+
+sosButton.addEventListener(
+
+    "pointerleave",
+
+    cancelHold
+
+);
+
+sosButton.addEventListener(
+
+    "pointercancel",
+
+    cancelHold
+
+);
+
+window.addEventListener(
+
+    "blur",
+
+    cancelHold
+
+);
+
+
+// Empecher le menu contextuel
+sosButton.addEventListener(
+
+    "contextmenu",
+
+    function (event) {
+
+        event.preventDefault();
+
+    }
+
+);
+
+
+// ============================================
+// 11. CHOIX DU SERVICE SOS
+// ============================================
+
+function confirmService(service) {
+
+    selectedService = service;
+
+    document.getElementById("confirmText").textContent =
+
+        "Voulez-vous vraiment afficher les informations pour : "
+
+        + service
+
+        + " ?";
+
+    sosConfirmPopup.style.display = "flex";
+
+}
+
+
+// Annuler le choix
+cancelButton.addEventListener(
+
+    "click",
+
+    function () {
+
+        sosConfirmPopup.style.display = "none";
+
+    }
+
+);
+
+
+// Confirmer le choix du service
+confirmButton.addEventListener(
+
+    "click",
+
+    function () {
+
+        sosConfirmPopup.style.display = "none";
+
+        const info = services[selectedService];
+
+        if (!info) return;
+
+
+        menuScreen.classList.add("sos-hidden");
+
+        infoScreen.classList.remove("sos-hidden");
+
+
+        // Le dictionnaire central traduit automatiquement
+        // les informations affichees en francais
+
+        document.getElementById(
+
+            "serviceName"
+
+        ).textContent = selectedService;
+
+
+        document.getElementById(
+
+            "servicePhone"
+
+        ).textContent =
+
+            "Téléphone : " + info.Telephone;
+
+
+        document.getElementById(
+
+            "serviceLocation"
+
+        ).textContent =
+
+            "Emplacement : " + info.Emplacement;
+
+
+        // Preparer le bouton d'appel
+
+        const callButton =
+
+            document.getElementById("callServiceButton");
+
+        callButton.onclick = function () {
+
+            window.location.href =
+
+                "tel:" + info.Telephone;
+
+        };
+
+    }
+
+);
+
+
+// ============================================
+// 12. REINITIALISATION DU SYSTEME SOS
+// ============================================
+
+function resetSystem() {
+
+    cancelHold();
+
+    holdTriggered = false;
+
+    selectedService = "";
+
+    infoScreen.classList.add("sos-hidden");
+
+    menuScreen.classList.add("sos-hidden");
+
+    startScreen.classList.remove("sos-hidden");
+
+    sosConfirmPopup.style.display = "none";
+
+    document.getElementById("callServiceButton").onclick = null;
+
+    updateRing(0);
+
+}
+
+
+// Fermer la fenetre SOS
+function fermerSOS() {
+
+    cancelHold();
+
+    resetSystem();
+
+    sosModal.style.display = "none";
+
+}
+
+
+// ============================================
+// 13. CONNEXION DES BOUTONS SOS ET QR CODE
+// ============================================
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function () {
+
+        const boutonSOS =
+
+            document.querySelector(".bottom-action.sos");
+
+        const boutonQR =
+
+            document.querySelector(".bottom-action.qr");
+
+        if (boutonSOS) {
+
+            boutonSOS.addEventListener("click", ouvrirSOS);
+
+        }
+
+        if (boutonQR) {
+
+            boutonQR.addEventListener("click", ouvrirQRCode);
+
+        }
+
+        updateDisplay();
+
+    }
+
+);
+
+
+// ============================================
+// 14. CONNEXION AU MODULE DE COMMUNICATION
+// DE JAD
 // ============================================
 
 const communicationURL = "http://127.0.0.1:5173";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const frame = document.getElementById("communication-frame");
+    const frame =
 
-    const bouton = document.getElementById("ouvrir-communication");
+        document.getElementById("communication-frame");
+
+    const bouton =
+
+        document.getElementById("ouvrir-communication");
 
     if (!frame || !bouton) return;
 
 
     // Synchronisation de la langue FR/EN
+
     const synchroniser = () => {
+
+        if (!frame.hasAttribute("src")) return;
 
         frame.contentWindow?.postMessage({
 
@@ -108,13 +966,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // Afficher ou masquer le module de communication
+
     bouton.addEventListener("click", () => {
 
         frame.hidden = !frame.hidden;
 
         bouton.setAttribute(
+
             "aria-expanded",
+
             String(!frame.hidden)
+
         );
 
         if (!frame.hidden && !frame.hasAttribute("src")) {
@@ -131,22 +993,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // Synchroniser la langue au chargement
-    frame.addEventListener("load", synchroniser);
 
+    frame.addEventListener(
 
-    // Synchroniser après un changement FR/EN
-    document.addEventListener(
-        "langueChangee",
+        "load",
+
         synchroniser
+
+    );
+
+
+    // Synchroniser apres un changement FR/EN
+
+    document.addEventListener(
+
+        "langueChangee",
+
+        synchroniser
+
     );
 
 
     // Recevoir les messages du module de Jad
+
     window.addEventListener("message", event => {
 
         if (
+
             event.origin !== communicationURL ||
+
             event.source !== frame.contentWindow
+
         ) return;
 
 
@@ -157,10 +1034,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Préparation de la connexion avec l'IA de Félix
+        // Preparation de la connexion avec l'IA de Felix
+
         if (
+
+            sessionActive &&
+
+            frame.hasAttribute("src") &&
+
             event.data?.type === "innova:message" &&
+
             typeof event.data.message?.text === "string"
+
         ) {
 
             window.dispatchEvent(

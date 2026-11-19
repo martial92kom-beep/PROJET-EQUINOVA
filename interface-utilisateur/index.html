@@ -1,8 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>INNOVA - uOttawa</title>
 
     <!-- Police Poppins -->
@@ -13,7 +17,11 @@
     <!-- Icônes Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Bibliothèque QR Code -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
     <!-- Dictionnaire global FR/EN -->
     <script src="langue.js" defer></script>
@@ -24,19 +32,28 @@
 
     <div class="container">
 
-        <!-- TIMER -->
+        <!-- HEADER ET TIMER -->
         <header class="header">
 
             <div class="logo">
                 <h2>uOttawa</h2>
             </div>
 
-            <div class="timer">
-                <i class="fa-regular fa-clock"></i>
-                <span>03:45</span>
+            <div class="timer-area">
+
+                <div class="timer">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="timer">3:00</span>
+                </div>
+
+                <div id="progressContainer">
+                    <div id="progressBar"></div>
+                </div>
+
             </div>
 
         </header>
+
 
         <!-- CONTENU PRINCIPAL -->
         <main class="main-content">
@@ -46,7 +63,8 @@
                 <i class="fa-solid fa-user-astronaut"></i>
             </div>
 
-            <!-- COMMUNICATION : CLAVIER ET MICROPHONE -->
+
+            <!-- COMMUNICATION : CLAVIER ET MICROPHONE DE JAD -->
             <div class="question-box">
 
                 <button
@@ -72,10 +90,11 @@
 
             </div>
 
+
             <!-- CHOIX AVATAR ET LANGUE -->
             <div class="buttons">
 
-                <button class="choice-button">
+                <button class="choice-button" type="button">
 
                     <i class="fa-solid fa-user-astronaut"></i>
                     Choisir l'avatar
@@ -96,11 +115,13 @@
 
             </div>
 
-            <!-- ACCÈS RAPIDE -->
+
+            <!-- ACCÈS RAPIDE DE MARIEM -->
             <div class="access-login">
 
                 <button
                     class="secondary-button"
+                    type="button"
                     onclick="ouvrirLiens()">
 
                     <i class="fa-solid fa-bolt"></i>
@@ -110,17 +131,18 @@
 
             </div>
 
+
             <!-- SOS, QR CODE ET FIN DE SESSION -->
             <div class="bottom">
 
-                <button class="bottom-action sos">
+                <button class="bottom-action sos" type="button">
 
                     <i class="fa-solid fa-triangle-exclamation"></i>
                     <span>SOS</span>
 
                 </button>
 
-                <button class="bottom-action qr">
+                <button class="bottom-action qr" type="button">
 
                     <i class="fa-solid fa-qrcode"></i>
                     <span>QR CODE</span>
@@ -129,6 +151,7 @@
 
                 <button
                     class="bottom-action end"
+                    type="button"
                     onclick="terminerSession()">
 
                     <i class="fa-solid fa-power-off"></i>
@@ -140,9 +163,266 @@
 
         </main>
 
+
+        <!-- ================================= -->
+        <!-- FENÊTRE QR CODE DE THOMAS -->
+        <!-- ================================= -->
+
+        <div id="qrModal" class="qr-modal">
+
+            <div class="qr-modal-content">
+
+                <button
+                    class="close-qr"
+                    type="button"
+                    aria-label="Fermer"
+                    onclick="fermerQR()">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+                <h2>Transfert de conversation</h2>
+
+                <p>Scannez ce code QR avec votre téléphone.</p>
+
+                <canvas id="qrCanvas"></canvas>
+
+                <button
+                    class="generate-button"
+                    type="button"
+                    onclick="generateQR()">
+
+                    <i class="fa-solid fa-qrcode"></i>
+                    Générer le code QR
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- FENÊTRE FIN DE SESSION -->
+        <!-- ================================= -->
+
+        <div id="confirmPopup" class="confirm-popup">
+
+            <div class="popup-box">
+
+                <i class="fa-solid fa-circle-question popup-icon"></i>
+
+                <h2>Terminer la session ?</h2>
+
+                <p>Voulez-vous vraiment quitter la session ?</p>
+
+                <div class="popup-buttons">
+
+                    <button id="cancelExit" type="button">
+                        Annuler
+                    </button>
+
+                    <button id="confirmExit" type="button">
+                        Confirmer
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- FENÊTRE SOS DE THOMAS -->
+        <!-- ================================= -->
+
+        <div id="sosModal" class="qr-modal">
+
+            <div class="sos-modal-content">
+
+                <!-- ÉCRAN SOS -->
+                <div id="startScreen">
+
+                    <h2>Assistance SOS</h2>
+
+                    <div class="sos-container">
+
+                        <svg width="220" height="220"
+                             viewBox="0 0 260 260">
+
+                            <circle
+                                class="background-ring"
+                                cx="130"
+                                cy="130"
+                                r="110">
+                            </circle>
+
+                            <circle
+                                id="progressRing"
+                                class="progress-ring"
+                                cx="130"
+                                cy="130"
+                                r="110">
+                            </circle>
+
+                        </svg>
+
+                        <button id="sosButton" type="button">
+                            SOS
+                        </button>
+
+                    </div>
+
+                    <p class="sos-instruction">
+                        Maintenez le bouton pendant 3 secondes
+                    </p>
+
+                    <button
+                        class="sos-back-button"
+                        type="button"
+                        onclick="fermerSOS()">
+
+                        Retour
+
+                    </button>
+
+                </div>
+
+
+                <!-- MENU DES SERVICES -->
+                <div id="menuScreen" class="sos-hidden">
+
+                    <h2>Services d'urgence</h2>
+
+                    <p class="sos-description">
+                        Sélectionnez le service dont vous avez besoin.
+                    </p>
+
+                    <button
+                        class="service-button"
+                        type="button"
+                        onclick="confirmService('Police')">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Police
+
+                    </button>
+
+                    <button
+                        class="service-button"
+                        type="button"
+                        onclick="confirmService('Ambulance')">
+
+                        <i class="fa-solid fa-truck-medical"></i>
+                        Ambulance
+
+                    </button>
+
+                    <button
+                        class="service-button"
+                        type="button"
+                        onclick="confirmService('Sécurité du campus')">
+
+                        <i class="fa-solid fa-building-shield"></i>
+                        Sécurité du campus
+
+                    </button>
+
+                    <button
+                        class="service-button"
+                        type="button"
+                        onclick="confirmService('Aide générale')">
+
+                        <i class="fa-solid fa-circle-info"></i>
+                        Aide générale
+
+                    </button>
+
+                    <button
+                        class="sos-back-button"
+                        type="button"
+                        onclick="resetSystem()">
+
+                        Retour
+
+                    </button>
+
+                </div>
+
+
+                <!-- INFORMATIONS DU SERVICE -->
+                <div id="infoScreen" class="sos-hidden">
+
+                    <i class="fa-solid fa-circle-check service-success-icon"></i>
+
+                    <h2 id="serviceName"></h2>
+
+                    <p id="servicePhone"></p>
+
+                    <p id="serviceLocation"></p>
+
+                    <button
+                        id="callServiceButton"
+                        class="service-call-button"
+                        type="button">
+
+                        <i class="fa-solid fa-phone"></i>
+                        Appeler
+
+                    </button>
+
+                    <button
+                        class="sos-back-button"
+                        type="button"
+                        onclick="resetSystem()">
+
+                        Retour à SOS
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- CONFIRMATION SOS -->
+        <!-- ================================= -->
+
+        <div id="sosConfirmPopup" class="confirm-popup">
+
+            <div class="popup-box">
+
+                <i class="fa-solid fa-triangle-exclamation popup-icon"></i>
+
+                <h2>Confirmation</h2>
+
+                <p id="confirmText"></p>
+
+                <div class="popup-buttons">
+
+                    <button id="cancelButton" type="button">
+                        Annuler
+                    </button>
+
+                    <button id="confirmButton" type="button">
+                        Confirmer
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <!-- FONCTIONS DE L'INTERFACE PRINCIPALE -->
+
+    <!-- JAVASCRIPT PRINCIPAL -->
     <script src="all.js"></script>
 
 </body>
