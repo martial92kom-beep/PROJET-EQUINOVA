@@ -34,6 +34,15 @@ model-viewer {
   width: 80%; height: 75%;
   background: transparent;
   --poster-color: transparent;
+  --progress-bar-color: transparent;
+  --progress-mask: transparent;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+model-viewer.is-loaded {
+  opacity: 1;
 }
 
 .title {
@@ -64,3 +73,18 @@ model-viewer {
   animation: tap 1.2s ease-in-out infinite;
 }
 @keyframes tap { 50% { transform: translate(-.4em, -.4em) scale(.92); } }
+
+.fade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #d9d3a8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.fade-overlay.is-fading {
+  opacity: 1;
+  pointer-events: auto;
+}

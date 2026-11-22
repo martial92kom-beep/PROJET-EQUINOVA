@@ -706,3 +706,5 @@ function fermerSOS() {
 
 // Appliquer le français au chargement
 appliquerLangue();
+
+

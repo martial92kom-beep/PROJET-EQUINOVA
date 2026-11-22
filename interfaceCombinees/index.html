@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 
 <body>
@@ -50,12 +51,20 @@
 
         <!-- CONTENU PRINCIPAL -->
         <main class="main-content">
-
-            <!-- AVATAR -->
-            <div class="avatar">
-                <i class="fa-solid fa-user-astronaut"></i>
-            </div>
-
+<!-- AVATAR 3D -->
+<model-viewer
+  id="mainAvatar"
+  class="main-avatar"
+  src="idle-avatar.glb"
+  alt="Avatar 3D"
+  autoplay
+  loop
+  interaction-prompt="none"
+  disable-zoom
+  camera-orbit="0deg 78deg 2.8m"
+  camera-target="0m 1m 0m"
+  field-of-view="28deg">
+</model-viewer>
             <!-- QUESTION -->
             <div class="question-box">
                 <p id="questionText">Posez-moi une question</p>
@@ -298,5 +307,4 @@
 
     <script src="index.js"></script>
 
-</body>
-</html>
+

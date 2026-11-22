@@ -696,3 +696,15 @@ body {
     }
 
 }
+#mainAvatar {
+  display: block;
+  width: 100%;
+  flex: 1;                
+  min-height: 380px;      
+  margin: 0;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  --progress-mask: transparent;
+  outline: none;
+}
