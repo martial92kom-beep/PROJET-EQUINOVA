@@ -1,0 +1,22 @@
+:root { --maroon:#8f001a; --pink:#f7e8ec; --border:#b04a66; }
+* { box-sizing: border-box; }
+
+body { margin:0; background:#eef0f6; font-family:"Poppins", Arial, sans-serif; display:flex; justify-content:center; min-height:100vh; }
+.page { background:#fff; width:100%; max-width:900px; min-height:100vh; padding:24px 32px 28px; display:flex; flex-direction:column; }
+.brand { margin:0 0 24px; font-weight:700; font-size:14px; color:var(--maroon); }
+h1 { margin:0 0 20px; font-size:26px; font-weight:700; color:var(--maroon); line-height:1.2; }
+
+/* Avatar boxes */
+.avatars { flex:1; display:flex; align-items:stretch; gap:14px; margin-bottom:28px; min-height:300px; }
+.avatar-slot { flex:1; padding:0; overflow:hidden; cursor:pointer;
+  border:2px dashed #e3b7c2; border-radius:16px; background:#fbf3f5; transition:.2s; }
+.avatar-slot:hover { background:var(--pink); }
+.avatar-slot.selected { border:2px solid var(--maroon); background:var(--pink); }
+.avatar-slot model-viewer { width:100%; height:100%; --poster-color:transparent; background:transparent; pointer-events:none; }
+
+/* Buttons */
+.btn { display:block; width:100%; padding:14px; margin-bottom:14px; border-radius:12px;
+  font:700 14px "Poppins", Arial, sans-serif; cursor:pointer; transition:.25s; }
+.btn-confirm { background:var(--pink); color:var(--maroon); border:2px solid var(--pink); }
+.btn-confirm.confirmed { background:var(--maroon); border-color:var(--maroon); color:#fff; }
+.btn-back { background:#fff; color:var(--maroon); border:1.5px solid var(--border); }
