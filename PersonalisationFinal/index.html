@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>uOttawa – Avatar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Loads and displays .glb 3D files -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <p class="brand">uOttawa</p>
+    <h1 id="title">Choisis ton avatar</h1>
+
+    <div class="avatars">
+      <button class="avatar-slot" id="slot-red" type="button">
+        <model-viewer id="model-red" alt="Avatar rouge" interaction-prompt="none" camera-controls disable-zoom></model-viewer>
+      </button>
+      <button class="avatar-slot" id="slot-green" type="button">
+        <model-viewer id="model-green" alt="Avatar vert" interaction-prompt="none" camera-controls disable-zoom></model-viewer>
+      </button>
+    </div>
+    <button id="confirm" class="btn btn-confirm" type="button">Confirmer la sélection</button>
+    <button id="back" class="btn btn-back" type="button">Retour</button>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
