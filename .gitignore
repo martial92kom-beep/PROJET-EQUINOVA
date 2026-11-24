@@ -1,0 +1,10 @@
+﻿node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+.venv/
+**/.venv/
+chroma_db_v3/
+.env
+.DS_Store
+Thumbs.db

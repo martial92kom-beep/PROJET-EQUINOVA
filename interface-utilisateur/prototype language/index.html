@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EkINOVA - Interface bilingue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="conteneur">
+        <div class="zone-langue">
+            <button id="bouton-langue"
+                    type="button"
+                    aria-label="Switch to English">
+                FR / EN
+            </button>
+        </div>
+
+        <h1 id="titre">Bienvenue à l'Université d'Ottawa</h1>
+
+        <p id="message">
+            Bonjour ! Comment puis-je vous aider ?
+        </p>
+
+        <p id="question">
+            Posez votre question ici.
+        </p>
+    </main>
+
+    <script>
+        let langueActuelle = "fr";
+
+        const boutonLangue =
+            document.getElementById("bouton-langue");
+
+        const titre = document.getElementById("titre");
+        const message = document.getElementById("message");
+        const question = document.getElementById("question");
+
+        function changerLangue() {
+            if (langueActuelle === "fr") {
+                langueActuelle = "en";
+
+                titre.textContent =
+                    "Welcome to the University of Ottawa";
+
+                message.textContent =
+                    "Hello! How can I help you?";
+
+                question.textContent =
+                    "Ask your question here.";
+
+                boutonLangue.setAttribute(
+                    "aria-label", "Passer en français"
+                );
+
+            } else {
+                langueActuelle = "fr";
+
+                titre.textContent =
+                    "Bienvenue à l'Université d'Ottawa";
+
+                message.textContent =
+                    "Bonjour ! Comment puis-je vous aider ?";
+
+                question.textContent =
+                    "Posez votre question ici.";
+
+                boutonLangue.setAttribute(
+                    "aria-label", "Switch to English"
+                );
+            }
+
+            document.documentElement.lang = langueActuelle;
+        }
+
+        boutonLangue.addEventListener("click", changerLangue);
+    </script>
+</body>
+</html>

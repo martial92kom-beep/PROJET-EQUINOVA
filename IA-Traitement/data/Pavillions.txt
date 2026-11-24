@@ -1,0 +1,83 @@
+================================================================================
+RÉPERTOIRE OFFICIEL DES PAVILLONS ET BÂTIMENTS DE L'UNIVERSITÉ D'OTTAWA (uOttawa)
+================================================================================
+
+1. Pavillon Tabaret (TBT) - Administration centrale et InfoService
+Adresse : 550, rue Cumberland, Ottawa (Ontario) K1N 6N8
+Description : Bâtiment historique de l'uOttawa, abrite le Bureau du registraire, les services aux étudiants InfoService et la salle Académique.
+
+2. Carrefour des Apprentissages (CRX)
+Adresse : 100, privé Marie-Curie, Ottawa (Ontario) K1N 6N5
+Description : Édifice moderne au cœur du campus principal, comportant de grands amphithéâtres, des salles de classe innovantes et des espaces d'étude collaborative.
+
+3. Pavillon Colonel-By (CBY) - Faculté de génie
+Adresse : 161, privé Louis-Pasteur, Ottawa (Ontario) K1N 6N5
+Description : Principal pavillon de la Faculté de génie (génie mécanique, civil, chimique), abritant des laboratoires de recherche et des salles de cours techniques.
+
+4. Pavillon SITE / EITI (STE) - Génie électrique et Informatique
+Adresse : 800, avenue King Edward, Ottawa (Ontario) K1N 6N5
+Description : Édifice technologique abritant l'École d'ingénierie électrique et d'informatique, des laboratoires de pointe et une foire alimentaire (Tim Hortons, Quesada).
+
+5. Pavillon Desmarais (DMS) - École de gestion Telfer & Faculté des arts
+Adresse : 55, avenue Laurier Est, Ottawa (Ontario) K1N 6N5
+Description : Tour de 12 étages située au coin nord-ouest du campus, abritant l'École de gestion Telfer, des salles de séminaire et le Centre d'aide financière.
+
+6. Bibliothèque Morisset (MRT)
+Adresse : 65, privé University, Ottawa (Ontario) K1N 6N5
+Description : Bibliothèque centrale de l'Université d'Ottawa, regroupant des millions de documents, des espaces de travail et des ressources multimédias.
+
+7. Centre universitaire Jock-Turcot (UCU)
+Adresse : 85, privé University, Ottawa (Ontario) K1N 6N5
+Description : Le pôle de la vie étudiante sur le campus, abritant des services alimentaires, la librairie de l'université, des syndicats étudiants et des espaces de détente.
+
+8. Pavillon Fauteux (FTX) - Section de droit civil
+Adresse : 57, privé Louis-Pasteur, Ottawa (Ontario) K1N 6N5
+Description : Siège de la Section de droit civil de la Faculté de droit, comprenant la bibliothèque de droit Brian-Dickinson et des salles d'audience simulée.
+
+9. Pavillon des Sciences sociales (FSS)
+Adresse : 120, privé Ruisseau (ou privé University), Ottawa (Ontario) K1N 6N5
+Description : Bâtiment moderne doté d'un atrium central de neuf étages, abritant la Faculté des sciences sociales et le Café de Nuit.
+
+10. Pavillon Hamelin (MHN) - Arts et Lettres
+Adresse : 70, avenue Laurier Est, Ottawa (Ontario) K1N 6N5
+Description : Héberge plusieurs départements de la Faculté des arts (lettres, langues, etc.).
+
+11. Pavillon Lamoureux (LMX) - Faculté d'éducation
+Adresse : 145, rue Jean-Jacques-Lussier, Ottawa (Ontario) K1N 6N5
+Description : Siège principal de la Faculté d'éducation et des programmes pédagogiques.
+
+12. Pavillon Montpetit (MNT) - Sports, Loisirs et Kinésiologie
+Adresse : 125, privé University, Ottawa (Ontario) K1N 6N5
+Description : Centre sportif principal du campus principal, comprenant une piscine, des gymnases et les départements de sciences de l'activité physique.
+
+13. Pavillon Simard (SMD)
+Adresse : 60, privé University, Ottawa (Ontario) K1N 6N5
+Description : Pavillon d'enseignement abritant de nombreuses salles de classe et départements de langues et lettres.
+
+14. Pavillon D'Iorio (DRO) - Sciences
+Adresse : 10, privé Marie-Curie, Ottawa (Ontario) K1N 6N5
+Description : Bâtiment dédié aux départements de chimie et sciences biomédicales (laboratoires et recherche).
+
+15. Pavillon Gendron (GNN) - Sciences
+Adresse : 30, privé Marie-Curie, Ottawa (Ontario) K1N 6N5
+Description : Pavillon des sciences biologiques et environnementales.
+
+16. Pavillon Marion (MRN) - Sciences
+Adresse : 140, privé Louis-Pasteur, Ottawa (Ontario) K1N 6N5
+Description : Héberge des départements de sciences (biologie, mathématiques) et des laboratoires d'enseignement.
+
+17. Pavillon Pérez (PRZ)
+Adresse : 50, rue Université (privé University), Ottawa (Ontario) K1N 6N5
+Description : Situé près du Centre universitaire, abritant divers services administratifs et artistiques.
+
+18. Pavillon Roger-Guindon (RGN) - Campus Alta Vista (Médecine et Sciences de la santé)
+Adresse : 451, chemin Smyth, Ottawa (Ontario) K1H 8M5
+Description : Siège de la Faculté de médecine et de l'École des sciences infirmières, situé sur le campus médical Alta Vista.
+
+19. Campus Lees (LEES)
+Adresse : 200, avenue Lees, Ottawa (Ontario) K1S 5S9
+Description : Campus secondaire abritant des programmes de la Faculté de la santé (FSsanté) et des infrastructures sportives des Gee-Gees (terrains).
+
+20. Résidence 90U
+Adresse : 90, privé University, Ottawa (Ontario) K1N 1H3
+Description : L'une des résidences étudiantes les plus emblématiques du campus principal.

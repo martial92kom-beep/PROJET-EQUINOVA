@@ -1,0 +1,4 @@
+Université d'Ottawa - Bureau des stages, régime CO-OP et services de carrière :
+- Régime CO-OP : Permet aux étudiants d'alterner sessions d'études et stages rémunérés en milieu professionnel. Le programme est très populaire dans les facultés de génie (SITE, CBY), d'informatique et de gestion (Telfer).
+- Centre de développement de carrière : Offre un accompagnement pour la rédaction de CV, des simulations d'entrevues, et organise des foires de l'emploi (comme le Salon de l'emploi de l'uOttawa) mettant en relation les étudiants et des employeurs majeurs (gouvernement fédéral, secteur tech, firmes de génie).
+- Portail VirtuO : La plateforme dédiée pour postuler aux offres de stage et suivre son cheminement CO-OP.

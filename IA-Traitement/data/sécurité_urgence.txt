@@ -1,0 +1,4 @@
+Université d'Ottawa - Sécurité, urgences et applications mobiles :
+- Service de la protection : En plus du bureau physique (141, rue Louis-Pasteur), des agents patrouillent le campus 24h/24. Ils offrent un service d'accompagnement sécuritaire (marche de courtoisie) pour les étudiants rentrant tard le soir en résidence ou vers les stations de transport.
+- Téléphones d'urgence et bornes bleues : Des bornes d'appel d'urgence jaunes sont disséminées partout sur le campus principal et permettent de contacter instantanément la sécurité en cas de besoin immédiat.
+- Application mobile uoMobile : Intègre des outils pratiques incluant un bouton d'urgence, la carte du campus géolocalisée, l'horaire de cours personnel et les actualités de l'université.
