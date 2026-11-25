@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {createTurnController,summarizeSpeechTurn,previewSpeechTurn,type FinishReason,type SpeechSegment} from '../src/speechTurn.ts';
+function fixture(){
+  let time=0,id=0;
+  const timers=new Map<number,{at:number;fn:()=>void}>();
+  const finished:FinishReason[]=[];
+  const controller=createTurnController({silenceMs:1200,onFinish:reason=>finished.push(reason),schedule:(fn,ms)=>{const key=++id;timers.set(key,{at:time+ms,fn});return key as ReturnType<typeof setTimeout>;},unschedule:key=>{timers.delete(key as number);}});
+  return {controller,finished,timers,advance(ms:number){const end=time+ms;while(true){const next=[...timers.entries()].filter(([,timer])=>timer.at<=end).sort((a,b)=>a[1].at-b[1].at)[0];if(!next)break;time=next[1].at;timers.delete(next[0]);next[1].fn();}time=end;}};
+}
+const empty=fixture();empty.advance(8000);assert.deepEqual(empty.finished,['initial-silence']);assert.equal(empty.timers.size,0);
+const resumed=fixture();resumed.controller.recognized();resumed.advance(1000);resumed.controller.activity();resumed.advance(1000);assert.deepEqual(resumed.finished,[]);resumed.controller.recognized();resumed.advance(1200);assert.deepEqual(resumed.finished,['silence']);assert.equal(resumed.timers.size,0);
+const manual=fixture();manual.controller.recognized();manual.controller.finish();manual.controller.finish();manual.advance(50000);assert.deepEqual(manual.finished,['manual']);
+const abandoned=fixture();abandoned.controller.dispose();abandoned.advance(50000);assert.deepEqual(abandoned.finished,[]);
+const limit=fixture();limit.controller.activity();limit.advance(45000);assert.deepEqual(limit.finished,['limit']);
+const segments:SpeechSegment[]=[{id:'1',text:'Où se trouve le pavillon desmarais.',language:'fr',percent:80,alternatives:[]},{id:'2',text:'Et la bibliothèque morisset ?',language:'fr',percent:70,alternatives:[{text:'Et la bibliothèque Morisset ?',percent:75}]}];
+const summary=summarizeSpeechTurn(segments)!;
+assert.ok(summary.text.includes(segments[0].text)&&summary.text.includes(segments[1].text));
+assert.equal(summary.percent,null);assert.equal(summary.segmentCount,2);
+assert.ok(summary.alternatives[0].text.startsWith(segments[0].text));
+assert.equal(summarizeSpeechTurn([segments[0]])?.percent,80);
+assert.equal(summarizeSpeechTurn([]),null);
+const fragmented=summarizeSpeechTurn([{id:'1',text:'Où se trouve.',language:'fr',percent:70,alternatives:[]},{id:'2',text:'Le pavillon desmarais.',language:'fr',percent:70,alternatives:[]}])!;
+assert.ok(!fragmented.formatted.includes('trouve.'));
+assert.ok(fragmented.formatted.includes('Pavillon Desmarais'));
+assert.ok(fragmented.formatted.endsWith('?'));
+const originalSegments=JSON.stringify(segments);
+const preview=previewSpeechTurn('Question saisie au clavier.',segments,'Où se trouve serix','fr');
+assert.ok(preview.text.startsWith('Question saisie au clavier.'));
+assert.ok(preview.text.endsWith('Où se trouve CRX'));
+assert.ok(!preview.committedText.endsWith('Où se trouve CRX'));
+assert.equal(JSON.stringify(segments),originalSegments);
+const emptyPreview=previewSpeechTurn('Texte conservé.',[],'Un fragment provisoire','fr');
+assert.equal(emptyPreview.committedText,'Texte conservé.');
+console.log('Prises de parole : reprise après pause, arrêt manuel, délais, nettoyage et conservation des segments vérifiés.');

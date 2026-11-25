@@ -17,14 +17,16 @@ Laisse le terminal ouvert et ouvre l’adresse `Local:` affichée. Internet est 
 1. Mode automatique : « Où se trouve CRX ? ». Montrer la transcription, la ponctuation ajustée et le score de confiance Azure.
 2. Parler en anglais : « Where is CRX? ». Montrer le changement de langue.
 3. Ouvrir le clavier, le déplacer par sa barre et corriger une question. Montrer les accents.
-4. Envoyer une question, puis exporter les messages JSON.
-5. Expliquer le point d’intégration `innova:message` dans `src/main.tsx` : texte, langue, mode de saisie et date.
+4. Dire « Où se trouve la bibliothèque Morisset ? » et vérifier le nom dans la phrase. Ouvrir le petit badge de confiance pour consulter le texte brut si nécessaire.
+5. Ouvrir `/test-voix.html`, choisir entre la voix masculine plus grave et cartoon et la voix féminine énergique et accueillante, puis essayer le message d’accueil en français et en anglais, ainsi que les boutons Lire et Arrêter.
 
-Le score est une confiance du moteur, pas un taux mesuré de mots corrects. Les erreurs restent possibles. Le prototype ne contient pas encore le chatbot universitaire, l’avatar ni les réponses. L’export concerne seulement les messages saisis. Ne pas afficher `.env` pendant un partage d’écran.
+Le score est une confiance du moteur, pas un taux mesuré de mots corrects. Les erreurs restent possibles. La carte compacte ne contient pas le chatbot universitaire ni l’avatar ; l’application de l’équipe gère les réponses et la conservation de la conversation. Ne pas afficher `.env` pendant un partage d’écran.
+
+Pour essayer la réponse vocale, ouvrir `/test-voix.html` à la même adresse que le prototype. Le profil de mascotte par défaut est masculin, plus grave et cartoon. Un profil féminin énergique et accueillant est également disponible. Choisir Français ou English puis cliquer sur « Afficher et lire ». Un texte au choix peut remplacer le message d’accueil. Le texte reste écrit et peut être relu ou interrompu. La personne chargée de réunir les sous-systèmes trouvera le contrat d’entrée et de sortie dans le README. Tu peux remettre et présenter ce prototype Communication seul.
 
 ## Partager le code avec l’équipe
 
-Utiliser l’archive `innova-communication-equipe.zip`. Elle contient le code, la liste exacte des dépendances et `.env.example`. Elle exclut `.env`, `node_modules` et les fichiers compilés.
+Utiliser l’archive `innova-communication-compact.zip`. Elle contient le code, la liste exacte des dépendances et `.env.example`. Elle exclut `.env`, `node_modules` et les fichiers compilés.
 
 Sur un autre ordinateur : installer Node.js 24 LTS, extraire l’archive, ouvrir son dossier dans VS Code, puis :
 
@@ -40,7 +42,7 @@ Le clavier fonctionne immédiatement. Pour la voix, configurer les identifiants 
 
 ```powershell
 npm run build
-node tests/formatTranscript.test.ts
+npm test
 ```
 
 Le README détaille les fonctionnalités et leurs limites.

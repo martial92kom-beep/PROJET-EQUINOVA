@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createTokenProvider,describeTokenError} from '../speech-token.mjs';
+let calls=0,clock=0;
+const provider=createTokenProvider({key:'test',region:'test',now:()=>clock,pause:async()=>{},request:async()=>{calls++;if(calls===1)throw Object.assign(new Error(),{cause:{code:'ECONNRESET'}});return new Response('test-token');}});
+assert.deepEqual(await Promise.all([provider(),provider()]),['test-token','test-token']);
+assert.equal(calls,2);
+assert.equal(await provider(),'test-token');assert.equal(calls,2);
+clock=8*60*1000;await provider();assert.equal(calls,3);
+let denied=0;
+const invalid=createTokenProvider({key:'test',region:'test',request:async()=>{denied++;return new Response('',{status:401});}});
+await assert.rejects(invalid(),error=>error.status===401);assert.equal(denied,1);
+await assert.rejects(invalid());assert.equal(denied,2);
+assert.match(describeTokenError({status:401}),/401/);
+assert.match(describeTokenError({cause:{code:'ECONNRESET'}}),/ECONNRESET/);
+let failures=0;
+const offline=createTokenProvider({key:'test',region:'test',pause:async()=>{},request:async()=>{failures++;throw new Error('offline');}});
+await assert.rejects(offline());assert.equal(failures,2);
+console.log('Tests jeton : cache, renouvellement, concurrence, nouvelle tentative et erreurs validés.');
