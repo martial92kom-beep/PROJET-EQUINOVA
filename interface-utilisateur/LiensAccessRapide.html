@@ -160,6 +160,75 @@
                 font-size: 29px;
             }
         }
+
+        /* ==========================================
+           AJOUT - QUESTIONS PREDEFINIES
+           ========================================== */
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .questions-panel {
+            padding: 25px;
+            background-color: #F8EEF1;
+            border: 2px solid #E8CBD3;
+            border-radius: 20px;
+        }
+
+        .questions-title {
+            color: #660000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .questions-description {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .question-button {
+            width: 100%;
+            min-height: 65px;
+            padding: 15px 20px;
+            background-color: white;
+            border: 2px solid #E8CBD3;
+            border-radius: 12px;
+            color: #660000;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .question-button:hover,
+        .question-button:focus-visible {
+            background-color: #F1DCE2;
+            border-color: #8B1538;
+        }
+
+        .question-button i {
+            color: #8B1538;
+        }
+
+        .question-button .question-text {
+            flex: 1;
+        }
+
+        /* FIN DE L'AJOUT CSS */
+
     </style>
 </head>
 
@@ -184,34 +253,75 @@
 
         </div>
 
-        <div class="links">
+        <!-- Categories existantes de Mariem -->
+        <!-- Ajout des actions sur les cinq boutons -->
 
-            <button class="link-button" type="button">
+        <div class="links" id="categories">
+
+            <button class="link-button" type="button"
+                onclick="ouvrirCategorie('direction')">
                 <i class="fa-solid fa-compass"></i>
                 <span>Direction</span>
             </button>
 
-            <button class="link-button" type="button">
+            <button class="link-button" type="button"
+                onclick="ouvrirCategorie('finances')">
                 <i class="fa-solid fa-wallet"></i>
                 <span>Finances</span>
             </button>
 
-            <button class="link-button" type="button">
+            <button class="link-button" type="button"
+                onclick="ouvrirCategorie('alimentation')">
                 <i class="fa-solid fa-utensils"></i>
                 <span>Alimentation</span>
             </button>
 
-            <button class="link-button" type="button">
+            <button class="link-button" type="button"
+                onclick="ouvrirCategorie('bourses')">
                 <i class="fa-solid fa-graduation-cap"></i>
                 <span>Bourses</span>
             </button>
 
-            <button class="link-button" type="button">
+            <button class="link-button" type="button"
+                onclick="ouvrirCategorie('imprimante')">
                 <i class="fa-solid fa-print"></i>
                 <span>Imprimante</span>
             </button>
 
         </div>
+
+        <!-- ==========================================
+             AJOUT - AFFICHAGE DES QUESTIONS
+             ========================================== -->
+
+        <section class="questions-panel"
+            id="questionsPanel" hidden>
+
+            <h2 class="questions-title"
+                id="questionsTitle">
+            </h2>
+
+            <p class="questions-description">
+                Sélectionnez la question que vous souhaitez poser.
+            </p>
+
+            <div class="questions-list"
+                id="questionsList">
+            </div>
+
+            <button class="back-button" type="button"
+                onclick="retourCategories()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux catégories
+
+            </button>
+
+        </section>
+
+        <!-- FIN DE L'AJOUT HTML -->
+
+        <!-- Bouton de retour existant de Mariem -->
 
         <button class="back-button" type="button"
             onclick="window.location.href='index.html'">
@@ -220,6 +330,250 @@
         </button>
 
     </div>
+
+    <!-- ==========================================
+         AJOUT - GESTION DES QUESTIONS PREDEFINIES
+         ========================================== -->
+
+    <script>
+
+        // Les 25 questions validees par categorie
+
+        const questionsRapides = {
+
+            direction: {
+
+                titre: "Direction",
+
+                questions: [
+                    "Où se trouve le bureau des admissions ?",
+                    "Où se trouve la bibliothèque Morisset ?",
+                    "Comment trouver la Faculté de génie ?",
+                    "Où se trouve InfoService ?",
+                    "Où se trouvent les toilettes les plus proches ?"
+                ]
+
+            },
+
+            finances: {
+
+                titre: "Finances",
+
+                questions: [
+                    "Comment payer mes droits de scolarité ?",
+                    "Où consulter mon relevé de compte ?",
+                    "Quelles sont les dates limites de paiement ?",
+                    "Comment obtenir un remboursement ?",
+                    "Comment contacter le service des finances ?"
+                ]
+
+            },
+
+            alimentation: {
+
+                titre: "Alimentation",
+
+                questions: [
+                    "Où se trouve la salle à manger ?",
+                    "Quels sont les restaurants sur le campus ?",
+                    "Quels sont les horaires de la salle à manger ?",
+                    "Comment acheter un forfait alimentaire ?",
+                    "Où puis-je réchauffer mon repas ?"
+                ]
+
+            },
+
+            bourses: {
+
+                titre: "Bourses",
+
+                questions: [
+                    "Quelles bourses sont disponibles ?",
+                    "Comment faire une demande de bourse ?",
+                    "Quelles sont les conditions d'admissibilité ?",
+                    "Quelles sont les dates limites de candidature ?",
+                    "Comment consulter mes demandes de bourses ?"
+                ]
+
+            },
+
+            imprimante: {
+
+                titre: "Imprimante",
+
+                questions: [
+                    "Où puis-je imprimer un document ?",
+                    "Comment utiliser les imprimantes du campus ?",
+                    "Combien coûte une impression ?",
+                    "Comment recharger mon compte d'impression ?",
+                    "Comment numériser un document ?"
+                ]
+
+            }
+
+        };
+
+
+        // Afficher les questions de la categorie choisie
+
+        function ouvrirCategorie(categorie) {
+
+            const contenu = questionsRapides[categorie];
+
+            if (!contenu) return;
+
+            const categories =
+                document.getElementById("categories");
+
+            const panel =
+                document.getElementById("questionsPanel");
+
+            const titre =
+                document.getElementById("questionsTitle");
+
+            const liste =
+                document.getElementById("questionsList");
+
+            titre.textContent = contenu.titre;
+
+            liste.replaceChildren();
+
+            // Creer les cinq sous-boutons
+
+            contenu.questions.forEach(question => {
+
+                const bouton =
+                    document.createElement("button");
+
+                bouton.type = "button";
+
+                bouton.className = "question-button";
+
+                const icone =
+                    document.createElement("i");
+
+                icone.className =
+                    "fa-solid fa-circle-question";
+
+                icone.setAttribute("aria-hidden", "true");
+
+                const texte =
+                    document.createElement("span");
+
+                texte.className = "question-text";
+
+                texte.textContent = question;
+
+                const fleche =
+                    document.createElement("i");
+
+                fleche.className =
+                    "fa-solid fa-chevron-right";
+
+                fleche.setAttribute("aria-hidden", "true");
+
+                bouton.append(icone, texte, fleche);
+
+                bouton.addEventListener("click", () => {
+
+                    selectionnerQuestion(question);
+
+                });
+
+                liste.appendChild(bouton);
+
+            });
+
+            categories.hidden = true;
+
+            panel.hidden = false;
+
+            // Utiliser le dictionnaire global existant
+
+            window.EkinovaLangue?.traduirePage();
+
+        }
+
+
+        // Revenir aux cinq categories
+
+        function retourCategories() {
+
+            document.getElementById(
+                "questionsPanel"
+            ).hidden = true;
+
+            document.getElementById(
+                "categories"
+            ).hidden = false;
+
+        }
+
+
+        // Memoriser la question avant le retour a l'accueil
+
+        function selectionnerQuestion(question) {
+
+            const langue =
+                window.EkinovaLangue?.langue === "en"
+                    ? "en"
+                    : "fr";
+
+            // Recuperer la question dans la langue choisie
+
+            const texte =
+                typeof window.traduireTexte === "function"
+                    ? window.traduireTexte(question)
+                    : question;
+
+            // Conserver temporairement la question
+            // pour la transmettre a l'interface principale
+
+            const questionSelectionnee = {
+
+                text: texte,
+
+                language: langue
+
+            };
+
+            try {
+
+                sessionStorage.setItem(
+
+                    "innova:quick-question",
+
+                    JSON.stringify(questionSelectionnee)
+
+                );
+
+            } catch (erreur) {
+
+                console.error(
+                    "Impossible de conserver la question.",
+                    erreur
+                );
+
+                alert(
+                    langue === "en"
+                        ? "Unable to transfer the question. Please try again."
+                        : "Impossible de transférer la question. Réessayez."
+                );
+
+                return;
+
+            }
+
+            // Retour automatique a l'interface principale
+            // Aucun envoi automatique vers l'IA
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+    <!-- FIN DE L'AJOUT JAVASCRIPT -->
 
 </body>
 </html>
