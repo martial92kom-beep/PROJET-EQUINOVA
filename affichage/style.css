@@ -23,44 +23,48 @@ html, body { margin: 0; height: 100%; background: #d9d3a8; overflow: hidden; }
 
 /* Phone: smaller than the bed, resting on the bed's lower right.
    multiply removes the white box without touching the other layers. */
-.phone  { z-index: 4; left: 55%; top: 60%; width: 15%;
+.phone  { z-index: 4; left: 44%; top: 40%; width: 15%;
           transform: rotate(18deg); transform-origin: 73% 50%;
           mix-blend-mode: multiply; }
 
-/* Avatar centered on the bed */
-model-viewer {
-  position: absolute; z-index: 5;
-  left: 4%; top: 3%;
-  width: 80%; height: 75%;
-  background: transparent;
-  --poster-color: transparent;
-}
 
 .title {
-  position: absolute; z-index: 6; left: 3%; top: 1%; margin: 0;
-  font-size: 3em; color: #8f001a;
+  position: absolute; z-index: 6; left: 3%; top: 8%; margin: 0;
+  font-size: 2em; color: #8f001a;
 }
 
-.notif {
-  position: absolute; z-index: 7; left: 50%; top: 50%;
-  width: 45%; padding: .6em .9em;
-  font-size: 1.1em; line-height: 1.3; text-align: center;
-  background: #e4e9f2; border-radius: 1em;
-  box-shadow: 0 .2em .6em #0003;
-}
-.badge {
-  position: absolute; top: -.6em; right: -.4em;
-  width: 1.6em; height: 1.6em; border-radius: 50%;
-  background: #e0312d; color: #fff; font-size: .9em;
-  display: grid; place-items: center;
+/* Notifications image */
+.notif-img {
+  z-index: 7;
+  left: 53%; top: 15%;
+  width: 52%;
 }
 
 .cta {
-  position: absolute; z-index: 6; left: 3%; bottom: 2%; margin: 0;
-  font-size: 1.9em; font-weight: bold; line-height: 1.25; color: #8f001a;
+  position: absolute; z-index: 6; left: 3%; bottom: 5%; margin: 0;
+  font-size: 2.4em; font-weight: bold; line-height: 1.25; color: #8f001a;
 }
 .hand {
-  position: absolute; z-index: 8; right: 3%; bottom: 3%; width: 7%;
+  position: absolute; z-index: 8; right: 1%; bottom: 12%; width: 5.5%;
   animation: tap 1.2s ease-in-out infinite;
 }
 @keyframes tap { 50% { transform: translate(-.4em, -.4em) scale(.92); } }
+
+/* Avatar centered on the bed, fades in once loaded */
+model-viewer {
+  position: absolute; z-index: 5;
+  left: -4%; top: 3%;
+  width: 80%; height: 75%;
+  background: transparent;
+  --poster-color: transparent;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+model-viewer.visible { opacity: 1; }
+
+/*Transition entre affichage*/
+
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.9s; }

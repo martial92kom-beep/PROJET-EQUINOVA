@@ -95,3 +95,4 @@ document.getElementById("back").addEventListener("click", () => {
 showStill(modelRed,   "red");
 showStill(modelGreen, "green");
 updateText();
+

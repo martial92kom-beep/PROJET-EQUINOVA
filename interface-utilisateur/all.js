@@ -4,6 +4,33 @@
 // INTEGRATION DES SOUS-SYSTEMES
 // ============================================
 
+/* ===== Avatar choisi dans la personnalisation ===== */
+const INTERFACE_AVATARS = {
+  red:   "idle-avatar.glb",
+  green: "idle-avatar-green.glb"
+};
+
+(function appliquerAvatarChoisi() {
+  let choix = null;
+  try { choix = localStorage.getItem("selectedAvatar"); } catch (e) {}
+
+  const fichier = INTERFACE_AVATARS[choix];
+  const avatar = document.getElementById("mainAvatar");
+  if (fichier && avatar) avatar.src = fichier;
+})();
+
+//Reset Avatar after session ends //
+(function appliquerAvatarChoisi() {
+  let choix = null;
+  try { choix = localStorage.getItem("selectedAvatar"); } catch (e) {}
+
+  const fichier = INTERFACE_AVATARS[choix];
+  const avatar = document.getElementById("mainAvatar");
+  if (fichier && avatar) avatar.src = fichier;
+})();
+
+
+
 function ouvrirPersonalisation() {
     window.location.href = "../personalisation/index.html";
 }
