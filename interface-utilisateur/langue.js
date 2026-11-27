@@ -49,6 +49,55 @@ const traductions = {
     "Imprimante": "Printer",
     "Retour à l'accueil": "Back to home",
 
+    // ==========================================
+    // AJOUT - QUESTIONS PREDEFINIES ACCES RAPIDE
+    // ==========================================
+
+    "Sélectionnez la question que vous souhaitez poser.": "Select the question you would like to ask.",
+    "Retour aux catégories": "Back to categories",
+
+    // DIRECTION
+
+    "Où se trouve le bureau des admissions ?": "Where is the admissions office?",
+    "Où se trouve la bibliothèque Morisset ?": "Where is the Morisset Library?",
+    "Comment trouver la Faculté de génie ?": "How do I find the Faculty of Engineering?",
+    "Où se trouve InfoService ?": "Where is InfoService?",
+    "Où se trouvent les toilettes les plus proches ?": "Where are the nearest washrooms?",
+
+    // FINANCES
+
+    "Comment payer mes droits de scolarité ?": "How do I pay my tuition fees?",
+    "Où consulter mon relevé de compte ?": "Where can I view my statement of account?",
+    "Quelles sont les dates limites de paiement ?": "What are the payment deadlines?",
+    "Comment obtenir un remboursement ?": "How do I get a refund?",
+    "Comment contacter le service des finances ?": "How do I contact Financial Services?",
+
+    // ALIMENTATION
+
+    "Où se trouve la salle à manger ?": "Where is the Dining Hall?",
+    "Quels sont les restaurants sur le campus ?": "What restaurants are available on campus?",
+    "Quels sont les horaires de la salle à manger ?": "What are the Dining Hall opening hours?",
+    "Comment acheter un forfait alimentaire ?": "How do I purchase a meal plan?",
+    "Où puis-je réchauffer mon repas ?": "Where can I heat up my meal?",
+
+    // BOURSES
+
+    "Quelles bourses sont disponibles ?": "What scholarships are available?",
+    "Comment faire une demande de bourse ?": "How do I apply for a scholarship?",
+    "Quelles sont les conditions d'admissibilité ?": "What are the eligibility requirements?",
+    "Quelles sont les dates limites de candidature ?": "What are the application deadlines?",
+    "Comment consulter mes demandes de bourses ?": "How can I view my scholarship applications?",
+
+    // IMPRIMANTE
+
+    "Où puis-je imprimer un document ?": "Where can I print a document?",
+    "Comment utiliser les imprimantes du campus ?": "How do I use the campus printers?",
+    "Combien coûte une impression ?": "How much does printing cost?",
+    "Comment recharger mon compte d'impression ?": "How do I add funds to my printing account?",
+    "Comment numériser un document ?": "How do I scan a document?",
+
+    // FIN DE L'AJOUT
+
     // THOMAS - CODE QR
 
     "Conversation transférée": "Transferred conversation",
