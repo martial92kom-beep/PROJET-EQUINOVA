@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import * as SpeechSDK from 'microsoft-cognitiveservices-speech-sdk';
 import { vocabularyForLanguage } from './speechVocabulary';
@@ -13,8 +14,20 @@ import type {AssistantReply} from './responseSpeech';
 import './style.css';
 
 type Language = 'fr' | 'en';
-export type CommunicationMessage = {text:string; language:Language; inputMethod:'voice'|'keyboard'; timestamp:string};
-export type CommunicationPanelProps = {onMessage?:(message:CommunicationMessage)=>void; initialLanguage?:Language;response?:AssistantReply|null};
+
+export type CommunicationMessage = {
+  text:string;
+  language:Language;
+  inputMethod:'voice'|'keyboard';
+  timestamp:string
+};
+
+export type CommunicationPanelProps = {
+  onMessage?:(message:CommunicationMessage)=>void;
+  initialLanguage?:Language;
+  response?:AssistantReply|null
+};
+
 const labels = {
   fr:{title:'Votre question',mic:'Parler',stop:'Arrêter',keyboard:'Clavier',send:'Envoyer',clear:'Effacer',placeholder:'Posez votre question…',ready:'Prêt à vous écouter',listening:'Je vous écoute…',connecting:'Connexion…',empty:'Aucune parole reconnue. Réessayez.',hide:'Fermer',position:'Recentrer',language:'Langue de saisie',auto:'Auto · FR / EN',drag:'Déplacer le clavier',space:'Espace',confidence:'Confiance',details:'Détails de transcription'},
   en:{title:'Your question',mic:'Speak',stop:'Stop',keyboard:'Keyboard',send:'Send',clear:'Clear',placeholder:'Ask your question…',ready:'Ready to listen',listening:'Listening…',connecting:'Connecting…',empty:'No speech recognized. Please try again.',hide:'Close',position:'Centre',language:'Input language',auto:'Auto · FR / EN',drag:'Move keyboard',space:'Space',confidence:'Confidence',details:'Transcription details'}
@@ -60,7 +73,209 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response}:Com
     media.current?.getTracks().forEach(track=>track.stop());media.current=null;
     setState('idle');
   }
+
   useEffect(()=>()=>{generation.current++;turnCleanup.current?.();stopMeter.current?.();recognizer.current?.close();audio.current?.close();media.current?.getTracks().forEach(track=>track.stop());},[]);
+
+  // ==========================================
+  // AJOUT MARTIAL - INTEGRATION ACCES RAPIDES
+  // ET SYNCHRONISATION FR/EN
+  // ==========================================
+
+  useEffect(() => {
+
+    // Ne rien modifier en mode autonome.
+
+    if (window.parent === window) return;
+
+    const embedded =
+      new URLSearchParams(window.location.search)
+        .get('embedded') === '1';
+
+    if (!embedded) return;
+
+    let parentOrigin: string;
+
+    try {
+
+      parentOrigin = new URL(document.referrer).origin;
+
+    } catch {
+
+      return;
+
+    }
+
+    // Autoriser uniquement le serveur local de
+    // l'interface principale du prototype.
+
+    const originesAutorisees = [
+      'http://127.0.0.1:8001',
+      'http://localhost:8001'
+    ];
+
+    if (!originesAutorisees.includes(parentOrigin)) return;
+
+    let questionRecue = false;
+
+    function recevoirMessage(event: MessageEvent) {
+
+      if (
+        event.source !== window.parent ||
+        event.origin !== parentOrigin
+      ) return;
+
+      const data = event.data;
+
+      // Synchroniser la langue de l'interface.
+
+      if (data?.type === 'innova:language') {
+
+        if (data.langue === 'fr' || data.langue === 'en') {
+
+          setLanguage(data.langue);
+
+          setMode(previous =>
+            previous === 'auto' ? 'auto' : data.langue
+          );
+
+        }
+
+        return;
+
+      }
+
+      // Recevoir une question des accès rapides.
+
+      if (data?.type === 'innova:quick-question') {
+
+        const question = data.question;
+
+        if (
+          !question ||
+          typeof question.text !== 'string' ||
+          !question.text.trim() ||
+          !['fr', 'en'].includes(question.language)
+        ) return;
+
+        // Éviter de recevoir deux fois la même question.
+
+        if (!questionRecue) {
+
+          questionRecue = true;
+
+          stop();
+
+          setLanguage(question.language);
+
+          setMode(previous =>
+            previous === 'auto' ? 'auto' : question.language
+          );
+
+          // Insérer le texte dans la zone de saisie.
+
+          setText(question.text);
+
+          setError('');
+
+          setSpeechConfidence(null);
+
+          source.current = 'keyboard';
+
+          const cursor = question.text.length;
+
+          selection.current = {
+            start: cursor,
+            end: cursor
+          };
+
+          requestAnimationFrame(() => {
+
+            input.current?.focus();
+
+            input.current?.setSelectionRange(cursor,cursor);
+
+          });
+
+        }
+
+        // Confirmer la réception à l'interface principale.
+
+        window.parent.postMessage({
+
+          type: 'innova:quick-accepted'
+
+        }, parentOrigin);
+
+        // Aucun envoi automatique à l'intelligence artificielle.
+
+      }
+
+    }
+
+    // Transmettre les questions uniquement lorsque
+    // l'utilisateur clique sur Envoyer.
+
+    function transmettreMessage(event: Event) {
+
+      const message =
+        (event as CustomEvent<CommunicationMessage>).detail;
+
+      if (
+        !message ||
+        typeof message.text !== 'string'
+      ) return;
+
+      window.parent.postMessage({
+
+        type: 'innova:message',
+
+        message
+
+      }, parentOrigin);
+
+    }
+
+    window.addEventListener('message', recevoirMessage);
+
+    window.addEventListener(
+      'innova:message',
+      transmettreMessage
+    );
+
+    // Informer l'interface principale que le module est prêt.
+
+    window.parent.postMessage({
+
+      type: 'innova:ready'
+
+    }, parentOrigin);
+
+    window.parent.postMessage({
+
+      type: 'innova:quick-ready'
+
+    }, parentOrigin);
+
+    return () => {
+
+      window.removeEventListener(
+        'message',
+        recevoirMessage
+      );
+
+      window.removeEventListener(
+        'innova:message',
+        transmettreMessage
+      );
+
+    };
+
+  }, []);
+
+  // ==========================================
+  // FIN AJOUT MARTIAL
+  // ==========================================
+
   function centre(){
     const rect=panel.current?.getBoundingClientRect();
     setPosition({x:Math.max(8,(window.innerWidth-(rect?.width??700))/2),y:Math.max(8,window.innerHeight-(rect?.height??330)-16)});
@@ -132,7 +347,7 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response}:Com
       rec.recognizing=(_,event)=>{
         if(run!==generation.current)return;
         const preview=previewSpeechTurn(baseText,segments,event.result.text,language);
-        
+
         setText(preview.text);
         if(event.result.text)controller?.activity();
       };
@@ -154,7 +369,7 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response}:Com
           const updated=[baseText,summary.formatted].filter(Boolean).join(' ');
           committedText.current=updated;
           setText(updated);selection.current={start:updated.length,end:updated.length};source.current='voice';
-          
+
           if(!finishing)controller?.recognized();
         }
       };
