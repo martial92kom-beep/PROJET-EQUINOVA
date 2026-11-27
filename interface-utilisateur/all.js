@@ -48,17 +48,13 @@ let sessionDeadline = 0;
 // Demarrer la session
 
 function startSession() {
-
     if (sessionActive) return;
 
     sessionActive = true;
-
     remainingTime = totalTime;
-
     sessionDeadline = Date.now() + totalTime * 1000;
 
     updateDisplay();
-
     clearInterval(timer);
 
     timer = setInterval(function () {
@@ -81,11 +77,9 @@ function startSession() {
             );
 
             allerEcranVeille();
-
         }
 
     }, 1000);
-
 }
 
 // Mettre a jour la minuterie
@@ -93,7 +87,6 @@ function startSession() {
 function updateDisplay() {
 
     const minutes = Math.floor(remainingTime / 60);
-
     const seconds = remainingTime % 60;
 
     timerDisplay.textContent =
@@ -104,27 +97,18 @@ function updateDisplay() {
     progressBar.style.width = percent + "%";
 
     if (percent > 50) {
-
         progressBar.style.backgroundColor = "#2E9D59";
-
     } else if (percent > 25) {
-
         progressBar.style.backgroundColor = "#E5A000";
-
     } else {
-
         progressBar.style.backgroundColor = "#B91C1C";
-
     }
-
 }
 
 // Demarrer la minuterie a la premiere interaction
 
 document.querySelector(".main-content").addEventListener(
-
     "click",
-
     function (event) {
 
         if (event.target.closest(".bottom-action.end")) {
@@ -132,9 +116,7 @@ document.querySelector(".main-content").addEventListener(
         }
 
         startSession();
-
     }
-
 );
 
 // ============================================
@@ -162,7 +144,6 @@ window.addEventListener("innova:message", function (event) {
         role: "Utilisateur",
         text: texte
     });
-
 });
 
 // Point de connexion reserve aux reponses de Felix
@@ -183,7 +164,6 @@ window.addEventListener("innova:response", function (event) {
         role: "Chatbot",
         text: texte
     });
-
 });
 
 // ============================================
@@ -195,19 +175,14 @@ function resetToStart() {
     clearInterval(timer);
 
     timer = null;
-
     sessionActive = false;
-
     sessionDeadline = 0;
-
     remainingTime = totalTime;
-
     historiqueConversation = [];
 
     updateDisplay();
 
     fermerQR();
-
     fermerSOS();
 
     document.getElementById(
@@ -227,7 +202,6 @@ function resetToStart() {
     if (frame) {
 
         frame.hidden = true;
-
         frame.removeAttribute("src");
 
     }
@@ -246,7 +220,6 @@ function resetToStart() {
     window.dispatchEvent(
         new CustomEvent("innova:session-ended")
     );
-
 }
 
 // ============================================
@@ -258,15 +231,12 @@ function terminerSession() {
     resetToStart();
 
     allerEcranVeille();
-
 }
 
 // Annuler la fin de session
 
 document.getElementById("cancelExit").addEventListener(
-
     "click",
-
     function () {
 
         document.getElementById(
@@ -274,15 +244,12 @@ document.getElementById("cancelExit").addEventListener(
         ).style.display = "none";
 
     }
-
 );
 
 // Confirmer la fin de session
 
 document.getElementById("confirmExit").addEventListener(
-
     "click",
-
     function () {
 
         resetToStart();
@@ -294,9 +261,7 @@ document.getElementById("confirmExit").addEventListener(
         );
 
         allerEcranVeille();
-
     }
-
 );
 
 // ============================================
@@ -312,13 +277,11 @@ function ouvrirQR() {
     ).style.display = "flex";
 
     generateQR();
-
 }
 
 function ouvrirQRCode() {
 
     ouvrirQR();
-
 }
 
 function fermerQR() {
@@ -339,7 +302,6 @@ function fermerQR() {
         canvas.width,
         canvas.height
     );
-
 }
 
 function generateQR() {
@@ -364,7 +326,6 @@ function generateQR() {
         );
 
         return;
-
     }
 
     // Recuperer les messages de la session actuelle
@@ -407,7 +368,6 @@ function generateQR() {
         );
 
         return;
-
     }
 
     // Generer le QR Code dans un canvas temporaire
@@ -439,7 +399,6 @@ function generateQR() {
                 );
 
                 return;
-
             }
 
             canvas.width = canvasTemporaire.width;
@@ -451,11 +410,8 @@ function generateQR() {
                 0,
                 0
             );
-
         }
-
     );
-
 }
 
 // ============================================
@@ -541,7 +497,6 @@ const services = {
             "InfoService, Pavillon Tabaret, 550 rue Cumberland"
 
     }
-
 };
 
 // ============================================
@@ -551,11 +506,9 @@ const services = {
 function updateRing(percent) {
 
     const offset =
-
         circumference - (percent / 100) * circumference;
 
     progressRing.style.strokeDashoffset = offset;
-
 }
 
 // Ouvrir la fenetre SOS
@@ -565,7 +518,6 @@ function ouvrirSOS() {
     sosModal.style.display = "flex";
 
     resetSystem();
-
 }
 
 // Demarrer le maintien de trois secondes
@@ -575,11 +527,8 @@ function startHold(event) {
     event.preventDefault();
 
     if (
-
         holdInterval ||
-
         startScreen.classList.contains("sos-hidden")
-
     ) return;
 
     holdTriggered = false;
@@ -591,11 +540,8 @@ function startHold(event) {
         const elapsed = Date.now() - holdStart;
 
         const percent = Math.min(
-
             (elapsed / 3000) * 100,
-
             100
-
         );
 
         updateRing(percent);
@@ -615,7 +561,6 @@ function startHold(event) {
         }
 
     }, 20);
-
 }
 
 // Annuler le maintien
@@ -627,71 +572,49 @@ function cancelHold() {
         clearInterval(holdInterval);
 
         holdInterval = null;
-
     }
 
     if (!holdTriggered) {
 
         updateRing(0);
-
     }
-
 }
 
 // Evenements souris et ecran tactile
 
 sosButton.addEventListener(
-
     "pointerdown",
-
     startHold
-
 );
 
 sosButton.addEventListener(
-
     "pointerup",
-
     cancelHold
-
 );
 
 sosButton.addEventListener(
-
     "pointerleave",
-
     cancelHold
-
 );
 
 sosButton.addEventListener(
-
     "pointercancel",
-
     cancelHold
-
 );
 
 window.addEventListener(
-
     "blur",
-
     cancelHold
-
 );
 
 // Empecher le menu contextuel
 
 sosButton.addEventListener(
-
     "contextmenu",
-
     function (event) {
 
         event.preventDefault();
-
     }
-
 );
 
 // ============================================
@@ -711,29 +634,22 @@ function confirmService(service) {
         + " ?";
 
     sosConfirmPopup.style.display = "flex";
-
 }
 
 // Annuler le choix
 
 cancelButton.addEventListener(
-
     "click",
-
     function () {
 
         sosConfirmPopup.style.display = "none";
-
     }
-
 );
 
 // Confirmer le choix du service
 
 confirmButton.addEventListener(
-
     "click",
-
     function () {
 
         sosConfirmPopup.style.display = "none";
@@ -750,43 +666,30 @@ confirmButton.addEventListener(
         // les informations affichees en francais
 
         document.getElementById(
-
             "serviceName"
-
         ).textContent = selectedService;
 
         document.getElementById(
-
             "servicePhone"
-
         ).textContent =
-
             "Téléphone : " + info.Telephone;
 
         document.getElementById(
-
             "serviceLocation"
-
         ).textContent =
-
             "Emplacement : " + info.Emplacement;
 
         // Preparer le bouton d'appel
 
         const callButton =
-
             document.getElementById("callServiceButton");
 
         callButton.onclick = function () {
 
             window.location.href =
-
                 "tel:" + info.Telephone;
-
         };
-
     }
-
 );
 
 // ============================================
@@ -812,7 +715,6 @@ function resetSystem() {
     document.getElementById("callServiceButton").onclick = null;
 
     updateRing(0);
-
 }
 
 // Fermer la fenetre SOS
@@ -824,7 +726,6 @@ function fermerSOS() {
     resetSystem();
 
     sosModal.style.display = "none";
-
 }
 
 // ============================================
@@ -832,35 +733,27 @@ function fermerSOS() {
 // ============================================
 
 document.addEventListener(
-
     "DOMContentLoaded",
-
     function () {
 
         const boutonSOS =
-
             document.querySelector(".bottom-action.sos");
 
         const boutonQR =
-
             document.querySelector(".bottom-action.qr");
 
         if (boutonSOS) {
 
             boutonSOS.addEventListener("click", ouvrirSOS);
-
         }
 
         if (boutonQR) {
 
             boutonQR.addEventListener("click", ouvrirQRCode);
-
         }
 
         updateDisplay();
-
     }
-
 );
 
 // ============================================
@@ -873,11 +766,9 @@ const communicationURL = "http://127.0.0.1:5173";
 document.addEventListener("DOMContentLoaded", () => {
 
     const frame =
-
         document.getElementById("communication-frame");
 
     const bouton =
-
         document.getElementById("ouvrir-communication");
 
     if (!frame || !bouton) return;
@@ -895,7 +786,6 @@ document.addEventListener("DOMContentLoaded", () => {
             langue: document.documentElement.lang
 
         }, communicationURL);
-
     };
 
     // Afficher ou masquer le module de communication
@@ -905,11 +795,8 @@ document.addEventListener("DOMContentLoaded", () => {
         frame.hidden = !frame.hidden;
 
         bouton.setAttribute(
-
             "aria-expanded",
-
             String(!frame.hidden)
-
         );
 
         if (!frame.hidden && !frame.hasAttribute("src")) {
@@ -919,29 +806,21 @@ document.addEventListener("DOMContentLoaded", () => {
         } else if (!frame.hidden) {
 
             synchroniser();
-
         }
-
     });
 
     // Synchroniser la langue au chargement
 
     frame.addEventListener(
-
         "load",
-
         synchroniser
-
     );
 
     // Synchroniser apres un changement FR/EN
 
     document.addEventListener(
-
         "langueChangee",
-
         synchroniser
-
     );
 
     // Recevoir les messages du module de Jad
@@ -949,31 +828,22 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("message", event => {
 
         if (
-
             event.origin !== communicationURL ||
-
             event.source !== frame.contentWindow
-
         ) return;
 
         if (event.data?.type === "innova:ready") {
 
             synchroniser();
-
         }
 
         // Preparation de la connexion avec l'IA de Felix
 
         if (
-
             sessionActive &&
-
             frame.hasAttribute("src") &&
-
             event.data?.type === "innova:message" &&
-
             typeof event.data.message?.text === "string"
-
         ) {
 
             window.dispatchEvent(
@@ -983,13 +853,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     detail: event.data.message
 
                 })
-
             );
-
         }
-
     });
-
 });
 
 // ============================================
@@ -1000,130 +866,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cle = "innova:quick-question";
 
-    const frame =
-        document.getElementById("communication-frame");
+    const frame = document.getElementById("communication-frame");
 
-    const bouton =
-        document.getElementById("ouvrir-communication");
+    const bouton = document.getElementById("ouvrir-communication");
 
     if (!frame || !bouton) return;
 
     let question;
 
-    // Recuperer la question selectionnee
-    // dans la page des acces rapides
-
     try {
-
-        question = JSON.parse(
-            sessionStorage.getItem(cle) || "null"
-        );
-
-    } catch {
-
+        question = JSON.parse(sessionStorage.getItem(cle) || "null");
+    }
+    catch {
         return;
-
     }
 
-    // Verifier la validite de la question
-
     if (
-
         !question ||
-
         typeof question.text !== "string" ||
-
         !question.text.trim() ||
-
         !["fr", "en"].includes(question.language)
-
     ) return;
-
-    // Transmettre la question au module de Jad
 
     const transmettre = () => {
 
         if (!question || !sessionActive) return;
 
         frame.contentWindow?.postMessage({
-
             type: "innova:quick-question",
-
             question
-
         }, communicationURL);
-
     };
-
-    // Attendre que le module de Jad soit disponible
 
     window.addEventListener("message", event => {
 
         if (
-
             event.origin !== communicationURL ||
-
             event.source !== frame.contentWindow
-
         ) return;
 
         if (event.data?.type === "innova:quick-ready") {
 
             transmettre();
-
         }
 
-        // Supprimer la question temporaire
-        // apres confirmation de sa reception
-
-        if (
-
-            event.data?.type === "innova:quick-accepted" &&
-
-            question
-
-        ) {
+        if (event.data?.type === "innova:quick-accepted" && question) {
 
             question = null;
 
             sessionStorage.removeItem(cle);
-
         }
-
     });
-
-    // Nettoyer la question en fin de session
 
     window.addEventListener("innova:session-ended", () => {
 
         question = null;
 
         sessionStorage.removeItem(cle);
-
     });
-
-    // Transmettre apres le chargement du module
 
     frame.addEventListener("load", transmettre);
 
-    // Demarrer la session existante
-
     startSession();
 
-    // Ouvrir automatiquement le module de Jad
+    if (frame.hidden) bouton.click();
 
-    if (frame.hidden) {
-
-        bouton.click();
-
-    } else {
-
-        transmettre();
-
-    }
-
+    else transmettre();
 });
-
-// ============================================
-// FIN DE L'AJOUT - QUESTIONS PREDEFINIES
-// ============================================
