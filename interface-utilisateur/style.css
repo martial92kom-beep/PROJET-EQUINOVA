@@ -673,6 +673,8 @@ body {
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.9s; }
 
+/*Animations QR*/
+
 .qr {
 
     background:#F5C6CB;
