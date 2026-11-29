@@ -506,12 +506,12 @@ const originesAutorisees = [
   const rows=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm',...(language==='fr'?['éèêàâçùîô']:[]),".,?!'-"];
   const lowConfidence=speechConfidence!==null&&speechConfidence.percent!==null&&speechConfidence.percent<75;
   return <section className="innova-communication" lang={language} aria-label={t.title}>
-    <div className="ic-titlebar">
+    {/*<div className="ic-titlebar">
       <h2>{t.title}</h2>
       <select aria-label={t.language} value={mode} disabled={busy} onChange={event=>{const value=event.target.value as typeof mode;setMode(value);if(value!=='auto')setLanguage(value);}}>
         <option value="auto">{t.auto}</option><option value="fr">Français</option><option value="en">English</option>
       </select>
-    </div>
+    </div>*/}
     <textarea ref={input} rows={3} value={text} placeholder={t.placeholder} aria-label={t.placeholder} aria-busy={busy} readOnly={busy} spellCheck={false} onSelect={remember} onChange={event=>{changeText(event.target.value);selection.current={start:event.target.selectionStart,end:event.target.selectionEnd};}}/>
     <div className="ic-meta">
       <div className="ic-status" role="status"><span className={busy?'ic-dot ic-active':'ic-dot'}/>{state==='connecting'?t.connecting:state==='listening'?t.listening:state==='finishing'?(language==='fr'?'Finalisation…':'Finalizing…'):t.ready}

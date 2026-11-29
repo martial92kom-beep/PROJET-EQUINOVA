@@ -234,13 +234,8 @@ function resetToStart() {
 
     }
 
-    if (bouton) {
-
-        bouton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
+if (bouton) {
+        mettreAJourBoutonCommunication(false);
     }
 
     // Informer les autres sous-systemes
@@ -778,6 +773,28 @@ document.addEventListener(
 
 const communicationURL = "http://127.0.0.1:5173";
 
+function mettreAJourBoutonCommunication(estOuvert) {
+    const bouton = document.getElementById("ouvrir-communication");
+    if (!bouton) return;
+
+    bouton.setAttribute("aria-expanded", String(estOuvert));
+
+    const icon = bouton.querySelector("i");
+    const span = bouton.querySelector("span");
+
+    if (icon) {
+        icon.className = estOuvert ? "fa-solid fa-house" : "fa-solid fa-keyboard";
+    }
+
+    if (span) {
+        if (estOuvert) {
+            span.textContent = "Menu Principal";
+        } else {
+            span.textContent = traduire("Posez-moi une question");
+        }
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const frame =
@@ -791,38 +808,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // Synchronisation de la langue FR/EN
 
     const synchroniser = () => {
-
         if (!frame.hasAttribute("src")) return;
 
         frame.contentWindow?.postMessage({
-
             type: "innova:language",
-
-            langue: document.documentElement.lang
-
+            langue: document.documentElement.lang,
+            hideQuestionHeader: true
         }, communicationURL);
     };
 
     // Afficher ou masquer le module de communication
 
-    bouton.addEventListener("click", () => {
+bouton.addEventListener("click", () => {
 
-        frame.hidden = !frame.hidden;
+      frame.hidden = !frame.hidden;
+      mettreAJourBoutonCommunication(!frame.hidden);
 
-        bouton.setAttribute(
-            "aria-expanded",
-            String(!frame.hidden)
-        );
+      if (!frame.hidden && !frame.hasAttribute("src")) {
 
-        if (!frame.hidden && !frame.hasAttribute("src")) {
+          frame.src = communicationURL + "/?embedded=1";
 
-            frame.src = communicationURL + "/?embedded=1";
+      } else if (!frame.hidden) {
 
-        } else if (!frame.hidden) {
-
-            synchroniser();
-        }
-    });
+          synchroniser();
+      }
+  });
 
     // Synchroniser la langue au chargement
 
@@ -858,7 +868,7 @@ document.addEventListener("DOMContentLoaded", () => {
             typeof event.data.height === "number" &&
             Number.isFinite(event.data.height)
         ) {
-            const hauteur = Math.min(1200, Math.max(120, Math.ceil(event.data.height)));
+            const hauteur = Math.min(410, Math.max(120, Math.ceil(event.data.height)));
             frame.style.height = hauteur + "px";
         }
 

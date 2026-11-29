@@ -57,10 +57,10 @@
 
 
         <!-- CONTENU PRINCIPAL -->
-        <main class="main-content">
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content avatar-stage">
 
-            <!-- AVATAR -->
-
+            <!-- AVATAR EN ARRIÈRE-PLAN / PLEINE HAUTEUR -->
             <model-viewer
                 id="mainAvatar"
                 class="main-avatar"
@@ -71,105 +71,161 @@
                 interaction-prompt="none"
                 disable-zoom
                 camera-orbit="0deg 78deg 3.2m"
-                field-of-view="30deg"
-                style="width: 100%; height: 475px; display: block;">
+                field-of-view="30deg">
             </model-viewer>
 
+<!-- BOUTONS FLOTTANTS AU-DESSUS DE L'AVATAR -->
+            <div class="avatar-overlay">
 
-            <!-- COMMUNICATION : CLAVIER ET MICROPHONE DE JAD -->
-            <div class="question-box">
+                <div class="overlay-top-spacer"></div>
 
-                <button
-                    id="ouvrir-communication"
-                    type="button"
-                    class="secondary-button"
-                    style="width:100%"
-                    aria-expanded="false">
+                <div class="overlay-bottom-group">
 
-                    <i class="fa-solid fa-keyboard"></i>
-                    Posez-moi une question
+                    <!-- COMMUNICATION : CLAVIER ET MICROPHONE DE JAD -->
+                    <div class="question-box">
 
-                </button>
+                        <button
+                            id="ouvrir-communication"
+                            type="button"
+                            class="secondary-button"
+                            style="width:100%"
+                            aria-expanded="false">
 
-                <iframe
-                    id="communication-frame"
-                    title="Communication"
-                    allow="microphone; autoplay"
-                    hidden
-                    data-no-translate
-                    style="width:100%;height:320px;border:0;margin-top:12px;border-radius:12px;background:white">
-                </iframe>
+                            <i class="fa-solid fa-keyboard"></i>
+                            <span>Posez-moi une question</span>
+
+                        </button>
+
+                        <iframe
+                            id="communication-frame"
+                            title="Communication"
+                            allow="microphone; autoplay"
+                            hidden
+                            data-no-translate
+                            style="border:0;border-radius:14px;background:#FFFFFF;box-shadow:0 12px 32px rgba(0,0,0,0.22)">
+                        </iframe>
+
+                    </div>
+
+                    <!-- CHOIX AVATAR ET LANGUE -->
+                    <div class="buttons">
+
+                        <button class="choice-button" id="choisir-avatar" type="button" onclick="ouvrirPersonalisation()">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                            Choisir l'avatar
+                        </button>
+
+                        <!-- BOUTON UNIQUE FR/EN -->
+                        <button
+                            class="choice-button"
+                            id="bouton-langue"
+                            type="button"
+                            aria-label="Switch to English">
+
+                            <i class="fa-solid fa-globe"></i>
+                            FR / EN
+
+                        </button>
+
+                    </div>
+
+                    <!-- ACCÈS RAPIDE DE MARIEM -->
+                    <div class="access-login">
+
+                        <button
+                            class="secondary-button"
+                            type="button"
+                            onclick="ouvrirLiens()">
+
+                            <i class="fa-solid fa-bolt"></i>
+                            Accès rapide
+
+                        </button>
+
+                    </div>
+
+                    <!-- SOS, QR CODE ET FIN DE SESSION -->
+                    <div class="bottom">
+
+                        <button class="bottom-action sos" type="button">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>SOS</span>
+
+                        </button>
+
+                        <button class="bottom-action qr" type="button">
+
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span class="qr-text-pulse">
+                                QR CODE
+                            </span>
+
+                        </button>
+
+                        <button
+                            class="bottom-action end"
+                            type="button"
+                            onclick="terminerSession()">
+
+                            <i class="fa-solid fa-power-off"></i>
+                            <span>Fin session</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
 
             </div>
 
+                    <!-- ACCÈS RAPIDE DE MARIEM -->
+                    <div class="access-login">
 
-            <!-- CHOIX AVATAR ET LANGUE -->
-            <div class="buttons">
+                        <button
+                            class="secondary-button"
+                            type="button"
+                            onclick="ouvrirLiens()">
 
-                <button class="choice-button" id="choisir-avatar" type="button" onclick="ouvrirPersonalisation()">
-                    <i class="fa-solid fa-user-astronaut"></i>
-                    Choisir l'avatar
-                </button>
+                            <i class="fa-solid fa-bolt"></i>
+                            Accès rapide
 
-                <!-- BOUTON UNIQUE FR/EN -->
-                <button
-                    class="choice-button"
-                    id="bouton-langue"
-                    type="button"
-                    aria-label="Switch to English">
+                        </button>
 
-                    <i class="fa-solid fa-globe"></i>
-                    FR / EN
+                    </div>
 
-                </button>
+                    <!-- SOS, QR CODE ET FIN DE SESSION -->
+                    <div class="bottom">
 
-            </div>
+                        <button class="bottom-action sos" type="button">
 
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>SOS</span>
 
-            <!-- ACCÈS RAPIDE DE MARIEM -->
-            <div class="access-login">
+                        </button>
 
-                <button
-                    class="secondary-button"
-                    type="button"
-                    onclick="ouvrirLiens()">
+                        <button class="bottom-action qr" type="button">
 
-                    <i class="fa-solid fa-bolt"></i>
-                    Accès rapide
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span class="qr-text-pulse">
+                                QR CODE
+                            </span>
 
-                </button>
+                        </button>
 
-            </div>
+                        <button
+                            class="bottom-action end"
+                            type="button"
+                            onclick="terminerSession()">
 
+                            <i class="fa-solid fa-power-off"></i>
+                            <span>Fin session</span>
 
-            <!-- SOS, QR CODE ET FIN DE SESSION -->
-            <div class="bottom">
+                        </button>
 
-                <button class="bottom-action sos" type="button">
+                    </div>
 
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>SOS</span>
-
-                </button>
-
-                <button class="bottom-action qr" type="button">
-
-                    <i class="fa-solid fa-qrcode"></i>
-                    <span class="qr-text-pulse">
-                        QR CODE
-                    </span>
-
-                </button>
-
-                <button
-                    class="bottom-action end"
-                    type="button"
-                    onclick="terminerSession()">
-
-                    <i class="fa-solid fa-power-off"></i>
-                    <span>Fin session</span>
-
-                </button>
+                </div>
 
             </div>
 

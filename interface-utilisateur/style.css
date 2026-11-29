@@ -20,10 +20,98 @@ body {
     padding: 20px;
 }
 
+/* Modifications pour agrandir l'avatar et le mettre derrière les boutons*/
+
+.overlay-bottom-group {
+    position: relative;
+}
+
+
+#communication-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 52px;
+    z-index: 25;
+    max-width: 100%;
+    height: 360px !important;
+    max-height: 55vh;
+}
+
+
+
+/* =====================================
+   CONTENEUR PRINCIPAL & SCÈNE AVATAR
+===================================== */
+
+.container {
+    width: 500px;
+    height: 92vh;
+    min-height: 760px;
+    background-color: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.main-content.avatar-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding-top: 0;
+    margin-top: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.main-avatar {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.avatar-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.avatar-overlay > *,
+.avatar-overlay button,
+.avatar-overlay iframe {
+    pointer-events: auto;
+}
+
+.overlay-bottom-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+
+
+
 /* =====================================
    CONTENEUR PRINCIPAL
 ===================================== */
-
+/*
 .container {
     width: 500px;
     min-height: 850px;
@@ -34,7 +122,7 @@ body {
     display: flex;
     flex-direction: column;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
+}*/
 
 /* =====================================
    HEADER
@@ -113,6 +201,7 @@ body {
    CONTENU PRINCIPAL
 ===================================== */
 
+/*
 .main-content {
     margin-top: auto;
     padding-top: 28px;
@@ -121,12 +210,12 @@ body {
     align-items: center;
     width: 100%;
     gap: 20px;
-}
+}*/
 
 /* =====================================
    AVATAR
 ===================================== */
-
+/*
 .avatar {
     width: 120px;
     height: 120px;
@@ -138,25 +227,44 @@ body {
     align-items: center;
     color: #660000;
     font-size: 55px;
-}
+}*/
 
 /* =====================================
    QUESTION ET COMMUNICATION DE JAD
 ===================================== */
 
-.question-box {
+.overlay-bottom-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     width: 100%;
-    padding: 17px;
-    background-color: #F8EEF1;
-    border-radius: 15px;
-    text-align: center;
-    color: #660000;
-    font-size: 17px;
-    font-weight: 600;
+}
+
+.question-box {
+    position: relative;
+    z-index: 35;
+    width: 100%;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#ouvrir-communication {
+    position: relative;
+    z-index: 35;
 }
 
 #communication-frame {
-    max-width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    z-index: 30;
+    width: 100% !important;
+    height: 225px !important;
+    max-height: 50vh;
 }
 
 #communication-frame[hidden] {
@@ -176,10 +284,10 @@ body {
 
 .choice-button {
     flex: 1;
-    padding: 13px 8px;
+    padding: 12px 8px;
     border: 1px solid #8B1538;
     border-radius: 12px;
-    background-color: white;
+    background-color: #FFFFFF;
     color: #660000;
     font-family: inherit;
     font-size: 12px;
@@ -188,11 +296,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.choice-button:hover {
+    background-color: #FDF7F9;
 }
 
 .choice-button i {
-    font-size: 20px;
+    font-size: 18px;
 }
 
 /* =====================================
@@ -207,9 +320,9 @@ body {
 
 .secondary-button {
     flex: 1;
-    padding: 15px 8px;
+    padding: 14px 10px;
     background-color: #660000;
-    color: white;
+    color: #FFFFFF;
     border: none;
     border-radius: 12px;
     font-family: inherit;
@@ -220,6 +333,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    transition: background-color 0.2s;
 }
 
 .secondary-button:hover {
@@ -234,57 +348,52 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 2px;
 }
 
 .bottom-action {
     flex: 1 1 0;
     min-width: 0;
-    height: 110px;
+    height: 92px;
     border: none;
     border-radius: 15px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
+    transition: 0.2s;
 }
 
 .bottom-action i {
-    font-size: 30px;
+    font-size: 24px;
 }
 
 /* SOS */
 
 .sos {
     background-color: #B91C1C;
-    color: white;
+    color: #FFFFFF;
 }
-
-/* QR CODE */
 
 .qr {
     background-color: #F5C6CB;
     color: #660000;
 }
 
-/* FIN DE SESSION */
-
 .end {
     background-color: #660000;
-    color: white;
+    color: #FFFFFF;
 }
-
 .bottom-action:hover {
-    opacity: 0.85;
     transform: translateY(-2px);
-    transition: 0.2s;
+    filter: brightness(1.06);
 }
 
 /* =====================================
@@ -676,14 +785,10 @@ body {
 /*Animations QR*/
 
 .qr {
-
-    background:#F5C6CB;
-
-    color:#660000;
-
+    background-color: #F5C6CB;
+    color: #660000;
     animation: qrBreath 2s infinite;
-
-    transition:0.3s;
+    transition: 0.3s;
 }
 
 .qr:hover{

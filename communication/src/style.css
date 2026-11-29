@@ -60,3 +60,12 @@
 .innova-communication .ic-voice-choice select{width:100%;max-width:none;color:var(--ic-ink)}
 @media(prefers-reduced-motion:reduce){.innova-communication .ic-active{animation:none}}
 @media(max-width:420px){.innova-communication{padding:12px}.innova-communication h2{font-size:17px}.innova-communication .ic-actions{gap:6px}.innova-communication .ic-actions button{padding:8px 10px}.innova-communication .ic-actions .ic-clear{padding:8px;min-width:40px}.innova-communication .ic-status{font-size:14px}.innova-communication .ic-level{display:none}.innova-communication .ic-confidence>summary{padding:5px 6px;gap:4px}.innova-communication .ic-handle{font-size:12px}.innova-communication .ic-keyboard-heading{gap:4px}.innova-communication .ic-keyboard-heading button{font-size:12px}}
+
+
+.innova-communication {
+    padding: 12px;
+}
+
+.innova-communication textarea {
+    min-height: 76px;
+}
