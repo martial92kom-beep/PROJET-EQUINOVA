@@ -672,3 +672,64 @@ body {
 
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.9s; }
+
+.qr {
+
+    background:#F5C6CB;
+
+    color:#660000;
+
+    animation: qrBreath 2s infinite;
+
+    transition:0.3s;
+}
+
+.qr:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px rgba(139,21,56,0.4);
+}
+
+@keyframes qrBreath {
+
+    0%{
+        transform:scale(1);
+        box-shadow:0 0 0px rgba(0,0,0,0);
+    }
+
+    50%{
+        transform:scale(1.04);
+        box-shadow:0 0 18px rgba(139,21,56,0.25);
+    }
+
+    100%{
+        transform:scale(1);
+        box-shadow:0 0 0px rgba(0,0,0,0);
+    }
+}
+
+.qr-text-pulse{
+
+    animation: qrTextPulse 2s infinite;
+
+    font-weight:700;
+}
+
+@keyframes qrTextPulse {
+
+    0%{
+        color:#660000;
+        letter-spacing:0px;
+    }
+
+    50%{
+        color:white;
+        letter-spacing:2px;
+    }
+
+    100%{
+        color:#660000;
+        letter-spacing:0px;
+    }
+}
