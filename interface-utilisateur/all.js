@@ -1,4 +1,5 @@
 
+
 // ============================================
 // PROJET EQUINOVA
 // INTEGRATION DES SOUS-SYSTEMES
@@ -705,17 +706,6 @@ confirmButton.addEventListener(
             "serviceLocation"
         ).textContent =
             "Emplacement : " + info.Emplacement;
-
-        // Preparer le bouton d'appel
-
-        const callButton =
-            document.getElementById("callServiceButton");
-
-        callButton.onclick = function () {
-
-            window.location.href =
-                "tel:" + info.Telephone;
-        };
     }
 );
 
@@ -738,8 +728,6 @@ function resetSystem() {
     startScreen.classList.remove("sos-hidden");
 
     sosConfirmPopup.style.display = "none";
-
-    document.getElementById("callServiceButton").onclick = null;
 
     updateRing(0);
 }
@@ -876,21 +864,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Preparation de la connexion avec l'IA de Felix
 
+        // Connexion avec l'IA de Felix (/ask) et renvoi vers ResponseVoice
+
         if (
             sessionActive &&
             frame.hasAttribute("src") &&
             event.data?.type === "innova:message" &&
             typeof event.data.message?.text === "string"
         ) {
+            const msg = event.data.message;
+            const texteQuestion = msg.text.trim();
+            const langueQuestion = msg.language === "en" ? "en" : "fr";
+
+            if (!texteQuestion) return;
 
             window.dispatchEvent(
-
                 new CustomEvent("innova:message", {
-
-                    detail: event.data.message
-
+                    detail: msg
                 })
             );
+
+            fetch("http://127.0.0.1:8000/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    text: texteQuestion,
+                    language: langueQuestion
+                })
+            })
+                .then((res) => {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then((data) => {
+                    const texteReponse = typeof data?.answer === "string" ? data.answer.trim() : "";
+                    if (!texteReponse) return;
+
+                    window.dispatchEvent(
+                        new CustomEvent("innova:response", {
+                            detail: { text: texteReponse, language: langueQuestion }
+                        })
+                    );
+
+                    frame.contentWindow?.dispatchEvent(
+                        new CustomEvent("innova:reply", {
+                            detail: {
+                                id: String(Date.now()),
+                                text: texteReponse,
+                                language: langueQuestion
+                            }
+                        })
+                    );
+                })
+                .catch((err) => {
+                    console.error("Erreur appel /ask:", err);
+                });
         }
     });
 });

@@ -75,11 +75,18 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
     generation.current++;
     if(turnIsActive.current){setText(committedText.current);turnIsActive.current=false;}
     turnCleanup.current?.();turnCleanup.current=null;finishListening.current=null;
-    capture.current?.cancel();capture.current=null;
-    pcmBuffer.current?.dispose();pcmBuffer.current=null;
+    try { capture.current?.cancel(); } catch {}
+    capture.current=null;
+    try { pcmBuffer.current?.dispose(); } catch {}
+    pcmBuffer.current=null;
     const current=recognizer.current; recognizer.current=null;
-    if(current) current.close();
-    audio.current?.close(); audio.current=null;
+    if(current) {
+      try { current.close(); } catch {}
+    }
+    const currentAudio=audio.current; audio.current=null;
+    if(currentAudio) {
+      try { currentAudio.close(); } catch {}
+    }
     setState('idle');
   }
 
@@ -122,7 +129,9 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
     // Autoriser uniquement le serveur local de
     // l'interface principale du prototype.
 
-    const originesAutorisees = [
+const originesAutorisees = [
+  'http://127.0.0.1:5500',
+  'http://localhost:5500',
   'http://127.0.0.1:8001',
   'http://localhost:8001',
   'http://127.0.0.1:8002',
@@ -330,21 +339,36 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
       if(!segments.length)setError(previous=>previous||t.empty);
       stop();
     };
-    const awaitFinalResults=()=>{
-      if(!engineStarted||!captureEnded||flushTimer!==undefined)return;
-      // Laisser Azure traiter aussi la voix conservée avant sa connexion.
-      flushTimer=setTimeout(()=>{
-        if(run===generation.current){setError(language==='fr'?'Fin de transcription trop lente. Les segments déjà reçus sont conservés.':'Finalization timed out. Completed segments have been kept.');finalize();}
-      },7000+Math.min(queuedMs,20000));
-    };
-    const finish=()=>{
-      if(finishing||run!==generation.current)return;
-      finishing=true;controller?.dispose();setState('finishing');
-      const done=()=>{
-        if(run!==generation.current)return;
-        captureEnded=true;pcm.end();awaitFinalResults();
+    const finish = () => {
+      if (finishing || run !== generation.current) return;
+      finishing = true;
+      controller?.dispose();
+      setState('finishing');
+
+      const forceExit = setTimeout(() => {
+        if (run === generation.current) {
+          if (!segments.length) setError(previous => previous || t.empty);
+          stop();
+        }
+      }, 2000);
+
+      const finishNow = () => {
+        clearTimeout(forceExit);
+        if (run !== generation.current) return;
+        captureEnded = true;
+        pcm.end();
+        finalize();
       };
-      if(capture.current)void capture.current.finish().then(done);else done();
+
+      if (capture.current) {
+        try {
+          void Promise.resolve(capture.current.finish()).then(finishNow, finishNow);
+        } catch {
+          finishNow();
+        }
+      } else {
+        finishNow();
+      }
     };
     finishListening.current=finish;
     setupTimer=setTimeout(()=>{
