@@ -153,6 +153,9 @@ export function correctBuildingNames(text:string,language:'fr'|'en',options:Auto
   for(const destination of destinations(exact)){
     const target=normalizeBuildingKey(destination.text);
     if(target.length<3||target.length>65)continue;
+    // Une variante réservée aux bâtiments ne doit pas être réintroduite par
+    // la comparaison floue lorsque la phrase peut désigner une personne.
+    if(!destination.explicit&&buildingLexicon.some(({variants})=>variants.some(variant=>variant.requiredContext==='building'&&normalizeBuildingKey(variant.text)===target)))continue;
     const candidates=rankBuildings(destination,language);
     if(candidates.some(candidate=>candidate.canonical))continue;
     const best=candidates[0],runner=candidates[1];

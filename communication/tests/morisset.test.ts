@@ -22,7 +22,7 @@ for(const variant of ['Morriset','Morrisset','Moriset','Morisette','Morissette']
 assert.equal(formatTranscript('Où se trouve la bibliothèque Morriset.','fr',{provisional:true}), 'Où se trouve la bibliothèque Morisset.');
 // Sorties réellement signalées au microphone. La même correction doit apparaître
 // pendant la prise, dans le résultat final et dans les deux questions réunies.
-for(const variant of ['Maurice','mauricé','mauricien']){
+for(const variant of ['Maurice','mauricé','mauricien','Morrissey','Morissey']){
   for(const raw of [`Où se trouve la bibliothèque ${variant} ?`,`la bibliothèque ${variant}`,`Quand ferme la bibliothèque ${variant} ?`,`Où se trouvent les bibliothèques ${variant} ?`]){
     const expected=raw.replace(variant,'Morisset');
     assert.equal(correctBuildingNames(raw,'fr'),expected,raw);
@@ -78,6 +78,8 @@ for(const raw of ['Je connais un étudiant mauricien.','Où je peux trouver un r
 for(const raw of ['Je parle avec Morissette.','Morriset est mon professeur.','La bibliothèque offre un service.','Where is Maurice?','Où se trouve la bibliothèque municipale ?']){
   assert.equal(correctBuildingNames(raw,raw.startsWith('Where')?'en':'fr'),raw,raw);
 }
+assert.equal(formatTranscript('Ou.se trouve la bibliothèque morrissey et le complexe thème.','fr'),'Où se trouve la bibliothèque Morisset et le complexe STEM ?');
+for(const raw of ['Je vais écouter Morrissey.','Where is Morrissey?','Le professeur Morrissey travaille à la bibliothèque.'])assert.equal(correctBuildingNames(raw,raw.startsWith('Where')?'en':'fr'),raw);
 for(const language of ['fr','en','auto'] as const){
   const hints=vocabularyForLanguage(language);
   assert.ok(hints.includes('Morisset'));

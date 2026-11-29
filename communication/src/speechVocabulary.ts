@@ -107,6 +107,8 @@ export function variantsForBuilding(building:CampusBuilding):BuildingVariant[]{
   // Exiger un bâtiment nommé (bibliothèque, bâtiment, pavillon, building, hall…)
   // pour préserver le prénom Maurice dans les autres phrases.
   if(primary==='MRT')for(const text of ['Maurice','mauricien'])variants.push({text,display:'Morisset',kind:'confusion',language:'both',requiredContext:'building'});
+  // Sortie observée dans l'essai Azure audio ; garder le nom de personne ailleurs.
+  if(primary==='MRT')for(const text of ['Morrissey','Morissey'])variants.push({text,display:'Morisset',kind:'confusion',language:'both',requiredContext:'building'});
   return variants;
 }
 
@@ -121,20 +123,17 @@ export function vocabularyForLanguage(language:'fr'|'en'|'auto'):string[]{
       if(variant.kind==='confusion')continue; // Ne pas apprendre l'orthographe erronée à Azure.
       if(language==='auto'||variant.language==='both'||variant.language===language)phrases.push(variant.text);
     }
-    for(const lang of languages){
-      phrases.push(lang==='fr'?`où se trouve ${building.fr}`:`where is ${building.en}`);
-      phrases.push(lang==='fr'?`je cherche ${building.fr}`:`directions to ${building.en}`);
-      for(const code of building.codes){
-        phrases.push(lang==='fr'?`où se trouve ${code}`:`where is ${code}`);
-        phrases.push(lang==='fr'?`aller au ${code}`:`go to ${code}`);
-      }
-    }
+  }
+  // Priorité aux noms et épellations des 50 bâtiments avant les contextes.
+  // Une seule formulation utile par langue évite de multiplier les phrases redondantes.
+  for(const {building} of buildingLexicon)for(const lang of languages){
+    phrases.push(lang==='fr'?`où se trouve ${building.fr}`:`where is ${building.en}`);
   }
   if(languages.includes('fr'))phrases.push('Université d’Ottawa');
   if(languages.includes('en'))phrases.push('University of Ottawa');
   // Nom fréquent à la borne, avec les deux ordres entendus dans les questions.
   if(languages.includes('fr'))phrases.push('Morisset','la bibliothèque Morisset','où est la bibliothèque Morisset','comment aller à la bibliothèque Morisset','les horaires de la bibliothèque Morisset','le bâtiment Morisset','le pavillon Morisset','où se trouve le bâtiment Morisset','où se trouve le pavillon Morisset');
   if(languages.includes('en'))phrases.push('Morisset','Morisset Library','the Morisset Library','where is Morisset Library','Morisset Library hours','Morisset building','Morisset Hall','where is the Morisset building');
-  return [...new Set(phrases)];
+  return [...new Set(phrases)].slice(0,500);
 }
 export const speechVocabulary=vocabularyForLanguage('auto');

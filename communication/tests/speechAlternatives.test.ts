@@ -23,6 +23,10 @@ for(const language of ['fr','en','auto'] as const){
     if(language!=='auto')assert.ok(vocabulary.includes(building[language]));
   }
   assert.equal(vocabulary.length,new Set(vocabulary).size);
+  assert.ok(vocabulary.length<=500,'Garder le vocabulaire priorisé dans son budget de latence.');
+  for(const building of campusBuildings){
+    if(language==='auto')for(const lang of ['fr','en'] as const)assert.ok(vocabulary.includes(building[lang]));
+  }
 }
 assert.ok(!vocabularyForLanguage('fr').includes('Learning Crossroads'));
 assert.ok(!vocabularyForLanguage('en').includes('Carrefour des apprentissages'));

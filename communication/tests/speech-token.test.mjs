@@ -5,7 +5,9 @@ const provider=createTokenProvider({key:'test',region:'test',now:()=>clock,pause
 assert.deepEqual(await Promise.all([provider(),provider()]),['test-token','test-token']);
 assert.equal(calls,2);
 assert.equal(await provider(),'test-token');assert.equal(calls,2);
+assert.equal(provider.validUntil(),8*60*1000);
 clock=8*60*1000;await provider();assert.equal(calls,3);
+assert.equal(provider.validUntil(),16*60*1000);
 let denied=0;
 const invalid=createTokenProvider({key:'test',region:'test',request:async()=>{denied++;return new Response('',{status:401});}});
 await assert.rejects(invalid(),error=>error.status===401);assert.equal(denied,1);

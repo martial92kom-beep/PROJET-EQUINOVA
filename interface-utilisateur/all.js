@@ -864,6 +864,16 @@ document.addEventListener("DOMContentLoaded", () => {
             synchroniser();
         }
 
+        // Ajuster uniquement l'iframe de Communication à son contenu réel.
+        if (
+            event.data?.type === "innova:resize" &&
+            typeof event.data.height === "number" &&
+            Number.isFinite(event.data.height)
+        ) {
+            const hauteur = Math.min(1200, Math.max(120, Math.ceil(event.data.height)));
+            frame.style.height = hauteur + "px";
+        }
+
         // Preparation de la connexion avec l'IA de Felix
 
         if (

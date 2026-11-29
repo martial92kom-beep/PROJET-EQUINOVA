@@ -43,7 +43,7 @@ export function ResponseVoice({response,language='fr',listening=false,autoRead=t
   const active=snapshot.status==='loading'||snapshot.status==='speaking';
   const play=()=>{if(!listening)void speaker.speak(reply);};
   return <section className="ic-reply" aria-label={lang==='fr'?'Réponse':'Answer'} lang={lang}>
-    {showText&&<p className="ic-reply-text">{reply.text}</p>}
+    {showText&&<div key={key} className="ic-reply-text" role="region" tabIndex={0} aria-label={lang==='fr'?'Texte de la réponse':'Answer text'}>{reply.text}</div>}
     <div className="ic-voice-controls">
       <button type="button" disabled={listening} onClick={active?speaker.stop:play} aria-label={lang==='fr'?(active?'Arrêter la lecture':'Lire la réponse'):(active?'Stop reading':'Read the answer')}>
         <svg className="ic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>

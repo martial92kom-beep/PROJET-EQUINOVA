@@ -55,11 +55,13 @@ export function createTokenProvider({key, region, request=requestAzureToken, now
       }
     }
   }
-  return async function getToken() {
+  async function getToken() {
     if(cached&&now()<cached.until)return cached.token;
     if(!pending)pending=obtain().finally(()=>{pending=null;});
     return pending;
-  };
+  }
+  getToken.validUntil=()=>cached?.until||0;
+  return getToken;
 }
 
 export function describeTokenError(error) {

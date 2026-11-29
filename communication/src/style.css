@@ -48,7 +48,8 @@
 .innova-communication .ic-key-row:last-child button{max-width:none;font-size:14px}
 @keyframes ic-pulse{50%{opacity:.4}}
 .innova-communication .ic-reply{margin-top:14px;padding-top:12px;border-top:1px solid #e5e6e8}
-.innova-communication .ic-reply-text{margin:0 0 10px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.innova-communication .ic-reply-text{margin:0 0 10px;max-height:144px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:6px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.innova-communication .ic-reply-text:focus-visible{outline:2px solid var(--ic-accent);outline-offset:3px;border-radius:3px}
 .innova-communication .ic-voice-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .innova-communication .ic-voice-controls button{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:6px 10px;color:var(--ic-accent)}
 .innova-communication .ic-voice-enabled{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px;color:var(--ic-muted);cursor:pointer}

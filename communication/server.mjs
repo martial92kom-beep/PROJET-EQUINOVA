@@ -15,7 +15,7 @@ http.createServer(async (req, res) => {
   }
   try {
     const token=await getToken();
-    res.end(JSON.stringify({token, region}));
+    res.end(JSON.stringify({token, region,expiresAt:getToken.validUntil()}));
   } catch(error) {
     const message=describeTokenError(error);
     console.error(message);

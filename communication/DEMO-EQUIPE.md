@@ -15,6 +15,7 @@ Laisse le terminal ouvert et ouvre l’adresse `Local:` affichée. Internet est 
 ## Démonstration de 3 minutes
 
 1. Mode automatique : « Où se trouve CRX ? ». Montrer la transcription, la ponctuation ajustée et le score de confiance Azure.
+   Cliquer sur Parler puis parler dès le clic. Au premier essai seulement, autoriser d’abord le microphone si le navigateur le demande. Le début de la phrase est conservé pendant la connexion Azure.
 2. Parler en anglais : « Where is CRX? ». Montrer le changement de langue.
 3. Ouvrir le clavier, le déplacer par sa barre et corriger une question. Montrer les accents.
 4. Dire « Où se trouve la bibliothèque Morisset ? » et vérifier le nom dans la phrase. Ouvrir le petit badge de confiance pour consulter le texte brut si nécessaire.
@@ -26,7 +27,7 @@ Pour essayer la réponse vocale, ouvrir `/test-voix.html` à la même adresse qu
 
 ## Partager le code avec l’équipe
 
-Utiliser l’archive `innova-communication-compact.zip`. Elle contient le code, la liste exacte des dépendances et `.env.example`. Elle exclut `.env`, `node_modules` et les fichiers compilés.
+Utiliser l’archive `communication-mise-a-jour.zip`. Elle contient le dossier `communication`, le code, la liste exacte des dépendances et `.env.example`. Elle exclut `.env`, `node_modules` et les fichiers compilés. La réponse écrite est limitée à environ six lignes avec un défilement intérieur ; la lecture vocale conserve le texte complet.
 
 Sur un autre ordinateur : installer Node.js 24 LTS, extraire l’archive, ouvrir son dossier dans VS Code, puis :
 
