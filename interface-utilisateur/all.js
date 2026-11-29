@@ -705,17 +705,6 @@ confirmButton.addEventListener(
             "serviceLocation"
         ).textContent =
             "Emplacement : " + info.Emplacement;
-
-        // Preparer le bouton d'appel
-
-        const callButton =
-            document.getElementById("callServiceButton");
-
-        callButton.onclick = function () {
-
-            window.location.href =
-                "tel:" + info.Telephone;
-        };
     }
 );
 
@@ -738,8 +727,6 @@ function resetSystem() {
     startScreen.classList.remove("sos-hidden");
 
     sosConfirmPopup.style.display = "none";
-
-    document.getElementById("callServiceButton").onclick = null;
 
     updateRing(0);
 }
