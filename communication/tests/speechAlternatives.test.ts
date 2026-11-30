@@ -28,6 +28,7 @@ for(const language of ['fr','en','auto'] as const){
     if(language==='auto')for(const lang of ['fr','en'] as const)assert.ok(vocabulary.includes(building[lang]));
   }
 }
-assert.ok(!vocabularyForLanguage('fr').includes('Learning Crossroads'));
-assert.ok(!vocabularyForLanguage('en').includes('Carrefour des apprentissages'));
+// Building names can be spoken in either language inside the same question.
+assert.ok(vocabularyForLanguage('fr').includes('Learning Crossroads'));
+assert.ok(vocabularyForLanguage('en').includes('Carrefour des apprentissages'));
 console.log('Propositions vocales et vocabulaire bilingue : tests réussis.');

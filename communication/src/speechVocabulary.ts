@@ -74,10 +74,51 @@ const shortNames:Record<string,string[]>={
   '90U':['90 U','quatre-vingt-dix U','ninety U'],'740':['Kanata-Nord','Kanata North','Campus Kanata','sept cent quarante','seven forty'],
   '99':['Presses universitaires','University Press','quatre-vingt-dix-neuf','ninety nine'],
 };
-const reportedConfusions:Record<string,string[]>={CRX:['serix','cériks','ces RX','c r ix'],STM:['steme','stheme','thème','système']};
+const reportedConfusions:Record<string,string[]>={CRX:['serix','cériks','cérix','cérikse','crix','ces RX','c r ix'],STM:['steme','stheme','thème','système']};
 const alphabet={
   fr:{A:'a',B:'bé',C:'cé',D:'dé',E:'e',F:'effe',G:'gé',H:'ache',I:'i',J:'ji',K:'ka',L:'elle',M:'emme',N:'enne',O:'o',P:'pé',Q:'ku',R:'erre',S:'esse',T:'té',U:'u',V:'vé',W:'double vé',X:'iks',Y:'i grec',Z:'zède'},
   en:{A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'ef',G:'jee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'el',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'ar',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zed'},
+};
+
+// Plausible phonetic spellings of proper names. Ordinary words require an
+// explicit building/residence/library context before being corrected.
+const nameConfusions:Record<string,{name:string;forms:string[];explicit?:boolean}>={
+ ATK:{name:'Alex-Trebek',forms:['Alex Trébec','Alex Trebeck','Alex Trébèque']},
+ BRS:{name:'Brooks',forms:['Brouks','Brook']},
+ CBY:{name:'Colonel-By',forms:['Colonel Baille','Colonel Bai','Colonel Bye']},
+ CEL:{name:'Telfer',forms:['Telfeur','Telfère']},
+ DMS:{name:'Desmarais',forms:['Desmarets','Desmaré','Démarais','Desmarès']},
+ DRO:{name:'D’Iorio',forms:['Diorio','Di Orio','Dioriou','Dioriau']},
+ FTX:{name:'Fauteux',forms:['Foteu','Fauteu','Fauteuil'],explicit:true},
+ GNN:{name:'Gendron',forms:['Gendront','Jendron','Gendreau'],explicit:true},
+ HGN:{name:'Hagen',forms:['Haguen','Hagueune']},
+ LMX:{name:'Lamoureux',forms:['Lamoureaux','Lamouroux','Lamourou','L’amoureux'],explicit:true},
+ LPR:{name:'Louis-Pasteur',forms:['Louis Pasteure','Louie Pasteur']},
+ MHN:{name:'Hamelin',forms:['Amelin','Hamelain']},
+ MNO:{name:'Minto',forms:['Mintau','Minteau','Mintooh']},
+ MNT:{name:'Montpetit',forms:['Mon petit','Mont petit','Montpetie'],explicit:true},
+ MRN:{name:'Marion',forms:['Marillon','Mariom']},
+ MRT:{name:'Morisset',forms:['Mauricé','Mauricet','Maurisset','Morrissette','Morisète','Morrissett']},
+ ODL:{name:'Odell',forms:['Odel','O’Dell']},
+ PRZ:{name:'Pérez',forms:['Pérès','Peresse']},
+ RGN:{name:'Roger-Guindon',forms:['Roger Guindont','Roger Gindon','Roger Guindons','Roger quinze dons'],explicit:true},
+ SCR:{name:'Sacré-Cœur',forms:['Sacré coeur','Sacre keur']},
+ SMD:{name:'Simard',forms:['Simart','Cimard','Simare']},
+ TBT:{name:'Tabaret',forms:['Tabarais','Tabarret','Tabarè','Tabaré']},
+ UCU:{name:'Jock-Turcot',forms:['Jacques Turcot','Joc Turcotte','Jock Turcotte','Jock Turco'],explicit:true},
+ VNR:{name:'Vanier',forms:['Vannier','Vanié','Vannière']},
+ WCA:{name:'William-Commanda',forms:['William Comanda','William Commanda','William Commandant'],explicit:true},
+ WLD:{name:'Wilbrod',forms:['Wilbroad','Wilbro','Willbrod']},
+ ANX:{name:'Annex',forms:['Annexe']},
+ FRL:{name:'Friel',forms:['Freal','Fryel','Frielle']},
+ HNN:{name:'Henderson',forms:['Hendersen','Hendersonne']},
+ HSY:{name:'Hyman-Soloway',forms:['Hyman Solowei','Hymen Soloway','Haiman Soloway']},
+ LBC:{name:'LeBlanc',forms:['Leblan','Le Blan']},
+ MNN:{name:'Mann',forms:['Manne'],explicit:true},
+ MRD:{name:'Marchand',forms:['Marchant'],explicit:true},
+ RDU:{name:'Rideau',forms:['Rido','Rideaux'],explicit:true},
+ STN:{name:'Stanton',forms:['Stantonne','Stanten']},
+ THN:{name:'Thompson',forms:['Tompson','Thomson','Tomson']},
 };
 
 export function variantsForBuilding(building:CampusBuilding):BuildingVariant[]{
@@ -89,6 +130,10 @@ export function variantsForBuilding(building:CampusBuilding):BuildingVariant[]{
       for(const language of ['fr','en'] as const){
         const letters=alphabet[language] as Record<string,string>;
         variants.push({text:[...code].map(letter=>letters[letter]).join(' '),display:code,kind:'spelling',language});
+        const alternatives:Record<string,string[]>=language==='fr'?{F:['ef'],H:['hache'],L:['el'],M:['em','aime'],N:['en','haine'],R:['air','ère','er'],S:['es'],X:['ix','ixe'],Y:['igrec'],Z:['zèd']}:{H:['aitch'],R:['are'],W:['double u'],Z:['zee']};
+        let combinations:string[][]=[[]];
+        for(const letter of code)combinations=combinations.flatMap(parts=>[letters[letter],...(alternatives[letter]||[])].map(spoken=>[...parts,spoken]));
+        for(const parts of combinations.slice(0,64))variants.push({text:parts.join(' '),display:code,kind:'spelling',language});
       }
     }
   }
@@ -109,7 +154,9 @@ export function variantsForBuilding(building:CampusBuilding):BuildingVariant[]{
   if(primary==='MRT')for(const text of ['Maurice','mauricien'])variants.push({text,display:'Morisset',kind:'confusion',language:'both',requiredContext:'building'});
   // Sortie observée dans l'essai Azure audio ; garder le nom de personne ailleurs.
   if(primary==='MRT')for(const text of ['Morrissey','Morissey'])variants.push({text,display:'Morisset',kind:'confusion',language:'both',requiredContext:'building'});
-  return variants;
+  const aliases=nameConfusions[primary];
+  if(aliases)for(const text of aliases.forms)variants.push({text,display:aliases.name,kind:'confusion',language:'both',...(aliases.explicit&&['fauteuil','lamoureux','monpetit','marchant','rideaux','manne'].includes(normalizeBuildingKey(text))?{requiredContext:'building' as const}:{})});
+  return [...new Map(variants.map(v=>[`${v.language}|${v.kind}|${v.text}|${v.display}`,v])).values()];
 }
 
 export const buildingLexicon=campusBuildings.map(building=>({building,variants:variantsForBuilding(building)}));
@@ -118,22 +165,20 @@ export const buildingLexicon=campusBuildings.map(building=>({building,variants:v
 export function vocabularyForLanguage(language:'fr'|'en'|'auto'):string[]{
   const languages:('fr'|'en')[]=language==='auto'?['fr','en']:[language];
   const phrases:string[]=['uOttawa','INNOVA'];
-  for(const {building,variants} of buildingLexicon){
-    for(const variant of variants){
-      if(variant.kind==='confusion')continue; // Ne pas apprendre l'orthographe erronée à Azure.
-      if(language==='auto'||variant.language==='both'||variant.language===language)phrases.push(variant.text);
-    }
+  const add=(phrase:string)=>{if(!phrases.includes(phrase))phrases.push(phrase);};
+  // Cover every building's full names first, then codes and shorter names.
+  for(const {building} of buildingLexicon){for(const lang of ['fr','en'] as const)add(building[lang]);for(const code of building.codes)add(code);}
+  for(const {variants} of buildingLexicon)for(const variant of variants){
+    if(variant.kind==='name'&&(language==='auto'||variant.language==='both'||variant.language===language))add(variant.text);
   }
-  // Priorité aux noms et épellations des 50 bâtiments avant les contextes.
-  // Une seule formulation utile par langue évite de multiplier les phrases redondantes.
-  for(const {building} of buildingLexicon)for(const lang of languages){
-    phrases.push(lang==='fr'?`où se trouve ${building.fr}`:`where is ${building.en}`);
-  }
-  if(languages.includes('fr'))phrases.push('Université d’Ottawa');
-  if(languages.includes('en'))phrases.push('University of Ottawa');
-  // Nom fréquent à la borne, avec les deux ordres entendus dans les questions.
-  if(languages.includes('fr'))phrases.push('Morisset','la bibliothèque Morisset','où est la bibliothèque Morisset','comment aller à la bibliothèque Morisset','les horaires de la bibliothèque Morisset','le bâtiment Morisset','le pavillon Morisset','où se trouve le bâtiment Morisset','où se trouve le pavillon Morisset');
-  if(languages.includes('en'))phrases.push('Morisset','Morisset Library','the Morisset Library','where is Morisset Library','Morisset Library hours','Morisset building','Morisset Hall','where is the Morisset building');
-  return [...new Set(phrases)].slice(0,500);
+  const spellings=buildingLexicon.map(({variants})=>variants.filter(v=>v.kind==='spelling'&&(language==='auto'||v.language==='both'||v.language===language)));
+  // Every code gets its plain spelling and one spoken spelling per language
+  // before optional context phrases or additional letter pronunciations.
+  for(const variants of spellings)for(const lang of ['both',...languages]){const first=variants.find(v=>v.language===lang);if(first)add(first.text);}
+  for(const {building} of buildingLexicon)for(const lang of languages)add(lang==='fr'?`où se trouve ${building.fr}`:`where is ${building.en}`);
+  for(let i=0;i<64;i++)for(const variants of spellings)if(variants[i])add(variants[i].text);
+  if(languages.includes('fr'))add('Université d’Ottawa');
+  if(languages.includes('en'))add('University of Ottawa');
+  return phrases.slice(0,500);
 }
 export const speechVocabulary=vocabularyForLanguage('auto');

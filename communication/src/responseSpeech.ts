@@ -1,29 +1,17 @@
-import {campusBuildings} from './speechVocabulary.ts';
+import {replyProjection,type WordCue} from './replyTiming.ts';
 
 export type ReplyLanguage='fr'|'en';
 export type AssistantReply={id?:string;text:string;language:ReplyLanguage};
 export type VoiceErrorCode='connection'|'authentication'|'quota'|'playback'|'autoplay'|'unsupported'|'empty'|'too-long';
-export type VoiceSnapshot={status:'idle'|'loading'|'speaking'|'error';error:VoiceErrorCode|null};
+export type VoiceSnapshot={status:'idle'|'loading'|'speaking'|'error';error:VoiceErrorCode|null;replyText?:string;visibleEnd?:number};
 export class ReplyVoiceError extends Error{
   code:VoiceErrorCode;
   constructor(code:VoiceErrorCode){super(code);this.name='ReplyVoiceError';this.code=code;}
 }
-export type ReplyAudio={play:(ended:()=>void,failed:()=>void)=>Promise<void>;stop:()=>void;dispose:()=>void};
-export type ReplyVoiceRuntime={synthesize:(text:string,language:ReplyLanguage,signal:AbortSignal)=>Promise<ArrayBuffer>;createAudio:(data:ArrayBuffer)=>ReplyAudio;profileKey?:()=>string};
+export type ReplyAudio={play:(ended:()=>void,failed:()=>void,progress?:(end:number)=>void)=>Promise<void>;stop:()=>void;dispose:()=>void};
+export type ReplyVoiceRuntime={synthesize:(text:string,language:ReplyLanguage,signal:AbortSignal)=>Promise<ArrayBuffer|{audio:ArrayBuffer;cues:WordCue[]}>;createAudio:(data:ArrayBuffer,cues?:WordCue[])=>ReplyAudio;profileKey?:()=>string};
 
-const spelledCodes=new Set(campusBuildings.flatMap(building=>building.codes).filter(code=>/^[A-Z]{3}$/.test(code)));
-// Le texte affiché reste intact. Seule la copie destinée à la voix perd le
-// balisage et les URL, et épelle les codes de bâtiments écrits en capitales.
-export function spokenReplyText(text:string):string{
-  return text.replace(/```[\s\S]*?```/g,' ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g,' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
-    .replace(/https?:\/\/\S+/g,' ')
-    .replace(/^\s{0,3}(?:#{1,6}|[-*+]|\d+[.)])\s+/gm,'')
-    .replace(/[*_`]/g,'')
-    .replace(/\b[A-Z]{3}\b/g,word=>spelledCodes.has(word)?[...word].join(' '):word)
-    .replace(/\s+/g,' ').trim();
-}
+export function spokenReplyText(text:string):string{return replyProjection(text).text;}
 
 export function readAssistantReply(value:unknown,fallback:ReplyLanguage):AssistantReply|null{
   if(!value||typeof value!=='object')return null;
@@ -40,18 +28,20 @@ export function createReplySpeaker(runtime:ReplyVoiceRuntime){
   let pending:AbortController|null=null;
   let cached:{key:string;audio:ReplyAudio}|null=null;
   const update=(status:VoiceSnapshot['status'],error:VoiceErrorCode|null=null)=>{
-    snapshot={status,error};subscribers.forEach(subscriber=>subscriber());
+    snapshot={...snapshot,status,error};subscribers.forEach(subscriber=>subscriber());
   };
   function stop(){
     generation++;pending?.abort();pending=null;cached?.audio.stop();update('idle');
   }
   async function speak(reply:AssistantReply):Promise<boolean>{
     stop();
-    const text=spokenReplyText(reply.text);
+    const projection=replyProjection(reply.text);
+    const text=projection.text;
+    snapshot={...snapshot,replyText:reply.text,visibleEnd:0};
     if(!text){update('error','empty');return false;}
     if(text.length>10000){update('error','too-long');return false;}
     const run=generation;
-    const key=JSON.stringify([text,reply.language,runtime.profileKey?.()]);
+    const key=JSON.stringify([reply.text,text,reply.language,runtime.profileKey?.()]);
     const controller=new AbortController();pending=controller;
     update('loading');
     try{
@@ -59,16 +49,22 @@ export function createReplySpeaker(runtime:ReplyVoiceRuntime){
         cached?.audio.dispose();cached=null;
         const data=await runtime.synthesize(text,reply.language,controller.signal);
         if(run!==generation)return false;
-        cached={key,audio:runtime.createAudio(data)};
+        const audio=data instanceof ArrayBuffer?data:data.audio;
+        const cues=data instanceof ArrayBuffer?[]:data.cues.map(cue=>({...cue,end:projection.ends[cue.end-1]||0}));
+        cached={key,audio:runtime.createAudio(audio,cues)};
       }
       if(run!==generation)return false;
       let finished=false;
       await cached.audio.play(()=>{
         finished=true;
-        if(run===generation)update('idle');
+        if(run===generation){snapshot={...snapshot,visibleEnd:reply.text.length};update('idle');}
       },()=>{
         finished=true;
         if(run===generation){cached?.audio.dispose();cached=null;update('error','playback');}
+      },end=>{
+        if(run!==generation)return;
+        snapshot={...snapshot,visibleEnd:Math.max(snapshot.visibleEnd||0,end)};
+        update('speaking');
       });
       if(run!==generation)return false;
       pending=null;

@@ -5,7 +5,7 @@ type Token={text:string;start:number;end:number};
 const tokensOf=(text:string):Token[]=>[...text.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu)].map(match=>({text:match[0],start:match.index!,end:match.index!+match[0].length}));
 const frenchFindingIntroduction=/\b(?:où|ou)\s+(?:(?:est-ce\s+que\s+)?(?:(?:je|tu)\s+(?:peux|pourrais)|(?:on|il|elle)\s+(?:peut|pourrait)|nous\s+(?:pouvons|pourrions)|vous\s+(?:pouvez|pourriez)|(?:ils|elles)\s+(?:peuvent|pourraient))|est-ce\s+qu['’]on\s+peut|puis-je|peut-on|pouvons-nous|pouvez-vous|pourrais-je|pourrait-on)?\s*(?:trouver|localiser|rejoindre)\b/iu;
 export const isFrenchFindingQuestion=(text:string)=>frenchFindingIntroduction.exec(text)?.index===0;
-const contextPattern=/(?:\b(?:où|ou)\s+(?:se\s+trouve(?:nt)?|est|sont)|\b(?:c['’]est|est)\s+où|\bcomment\b[^.?!\n]{0,45}\b(?:aller|accéder|rendre|rejoindre)|\b(?:cherche|cherchons|recherche|rejoindre|localiser)|\b(?:adresse|horaires?|direction|accès|itinéraire|informations?|chemin)\s+(?:de|du|des|sur|pour|vers)|\b(?:aller|rendre|vais|va)\s+(?:au|à)|\b(?:au|du)\s+(?:pavillon|bâtiment|complexe|campus)|\b(?:à\s+la|dans\s+la)\s+(?:bibliothèque|résidence)|\b(?:where\s+(?:is|are)|how\b[^.?!\n]{0,35}\b(?:get|go|reach)|looking\s+for|find|locate|directions?\s+to|take\s+me\s+to|(?:address|hours)\s+(?:of|for)|class\s+(?:at|in)))/iu;
+const contextPattern=/(?:\b(?:où|ou)\s+(?:se\s+trouve(?:nt)?|est|sont)|\b(?:c['’]est|est)\s+où|\bcomment\b[^.?!\n]{0,45}\b(?:aller|accéder|rendre|rejoindre)|\b(?:cherche|cherchons|recherche|rejoindre|localiser)|\b(?:adresse|horaires?|direction|accès|itinéraire|informations?|chemin)\s+(?:de|du|des|sur|pour|vers)|\b(?:aller|rendre|vais|va)\s+(?:au|à)|\b(?:au|du)\s+(?:centre\s+universitaire|pavillon|bâtiment|complexe|campus)|\b(?:à\s+la|dans\s+la)\s+(?:bibliothèque|résidence)|\b(?:where\s+(?:is|are)|how\b[^.?!\n]{0,35}\b(?:get|go|reach)|looking\s+for|find|locate|directions?\s+to|take\s+me\s+to|(?:address|hours)\s+(?:of|for)|class\s+(?:at|in)))/iu;
 function distance(a:string,b:string):number{
   let previous=Array.from({length:b.length+1},(_,i)=>i);
   let beforePrevious:number[]=[];
@@ -25,7 +25,7 @@ function distance(a:string,b:string):number{
 function phonetic(text:string):string{
   return normalizeBuildingKey(text).replace(/ph/g,'f').replace(/eaux?|au/g,'o').replace(/ou/g,'u').replace(/ck|qu|cq/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/([a-z])\1+/g,'$1').replace(/(?:es|e|s)$/,'');
 }
-const eligibleVariant=(variant:BuildingVariant,language:'fr'|'en')=>variant.language==='both'||variant.language===language;
+const eligibleVariant=(variant:BuildingVariant,language:'fr'|'en')=>variant.kind==='name'||variant.language==='both'||variant.language===language;
 function ordinaryWord(text:string,start:number,end:number):boolean{
   const after=text.slice(end,end+30),value=normalizeBuildingKey(text.slice(start,end));
   return (value==='site'&&/^\s+(?:web|internet|officiel|de\s+rencontre|archéologique|touristique)/iu.test(after))
@@ -65,15 +65,15 @@ function bareBuildingName(text:string):boolean{
   // Un nom ou un code donné seul est courant sur une borne. Écarter les phrases
   // et les mots fonctionnels pour ne pas modifier une conversation générale.
   return value.length>=3&&value.length<=65&&tokensOf(value).length<=8
-    && !/\b(?:je|tu|il|elle|nous|vous|ils|elles|merci|bonjour|salut|cours|please|hello|thanks|the|my|is|are|what|how|why)\b/iu.test(value);
+    && !/\b(?:je|tu|il|elle|nous|vous|ils|elles|merci|bonjour|salut|cours|arrive|arrivent|travaille|demain|tomorrow|please|hello|thanks|the|my|is|are|what|how|why)\b/iu.test(value);
 }
 function destinations(text:string):Destination[]{
   const found:Destination[]=[];
-  const introductions=/(?:\b(?:où|ou)\s+(?:se\s+trouve(?:nt)?|est|sont)|\b(?:c['’]est|est)\s+où|\bcomment\b[^.?!\n]{0,45}\b(?:aller|accéder|rendre)\s+(?:au|à(?:\s+la|\s+l['’])?)|\b(?:aller|rendre|vais|va)\s+(?:au|à(?:\s+la|\s+l['’])?)|\b(?:je\s+cherche|nous\s+cherchons|je\s+recherche|rejoindre|localiser)|\b(?:adresse|horaires?|direction|accès|itinéraire|informations?|chemin)\s+(?:de|du|des|sur|pour|vers)|\b(?:au|du)\s+(?=pavillon|bâtiment|complexe|campus)|\b(?:à\s+la|dans\s+la)\s+(?=bibliothèques?|résidence)|\b(?=bibliothèques?\s+)|\b(?:where\s+(?:is|are)|how\b[^.?!\n]{0,35}\b(?:get|go)\s+to|how\b[^.?!\n]{0,35}\breach|go\s+to|take\s+me\s+to|looking\s+for|directions?\s+to|locate|class\s+(?:at|in)|(?:address|hours)\s+(?:of|for)))(?=\s|\b)\s*/giu;
+  const introductions=/(?:\b(?:où|ou)\s+(?:se\s+trouve(?:nt)?|est|sont)|\b(?:c['’]est|est)\s+où|\bcomment\b[^.?!\n]{0,45}\b(?:aller|accéder|rendre)\s+(?:au|à(?:\s+la|\s+l['’])?)|\b(?:aller|rendre|vais|va)\s+(?:au|à(?:\s+la|\s+l['’])?)|\b(?:je\s+cherche|nous\s+cherchons|je\s+recherche|rejoindre|localiser)|\b(?:adresse|horaires?|direction|accès|itinéraire|informations?|chemin)\s+(?:de|du|des|sur|pour|vers)|\b(?:au|du)\s+(?=centre\s+universitaire|pavillon|bâtiment|complexe|campus)|\b(?:à\s+la|dans\s+la)\s+(?=bibliothèques?|résidence)|\b(?=bibliothèques?\s+)|\b(?:where\s+(?:is|are)|how\b[^.?!\n]{0,35}\b(?:get|go)\s+to|how\b[^.?!\n]{0,35}\breach|go\s+to|take\s+me\s+to|looking\s+for|directions?\s+to|locate|class\s+(?:at|in)|(?:address|hours)\s+(?:of|for)))(?=\s|\b)\s*/giu;
   // Un bâtiment nommé explicitement reste reconnaissable quelle que soit la
   // formulation de la question ; les questions avec « trouver » couvrent aussi
   // les codes et noms prononcés sans le mot bâtiment.
-  const explicitNameIntroduction=/\b(?=(?:pavillon|bâtiment|complexe|bibliothèques?|résidence|campus|building|hall|library|residence)\s+)/iu;
+  const explicitNameIntroduction=/\b(?=(?:centre\s+universitaire|pavillon|bâtiment|complexe|bibliothèques?|résidence|campus|building|hall|library|residence)\s+)/iu;
   const allIntroductions=new RegExp(`(?:${introductions.source}|${frenchFindingIntroduction.source}|${explicitNameIntroduction.source})\\s*`,'giu');
   for(const match of text.matchAll(allIntroductions)){
     const begin=match.index!+match[0].length;
@@ -83,7 +83,7 @@ function destinations(text:string):Destination[]{
     let offset=0;
     for(const part of tail.split(/\s+(?:et|and)\s+/iu)){
       const local=tail.indexOf(part,offset);offset=local+part.length;
-      const prefix=part.match(/^(?:(?:le|la|les|the|au|du|à|de)\s+|l['’])?(?:(?:pavillon|bâtiment|complexe(?:\s+sportif)?|bibliothèques?|résidence|building|hall|library|residence)\s+)?/iu)?.[0]||'';
+      const prefix=part.match(/^(?:(?:le|la|les|the|au|du|à|de)\s+|l['’])?(?:(?:centre\s+universitaire|pavillon|bâtiment|complexe(?:\s+sportif)?|bibliothèques?|résidence|building|hall|library|residence)\s+)?/iu)?.[0]||'';
       let candidate=part.slice(prefix.length).trim();
       candidate=candidate.replace(/\s+(?:s['’]il\s+(?:vous|te)\s+plaît|please|demain|tomorrow|aujourd['’]hui|today)$/iu,'').trim();
       // Conserver la suite de la phrase sans l'inclure dans le nom à reconnaître.
@@ -96,17 +96,17 @@ function destinations(text:string):Destination[]{
       const start=begin+local+prefix.length+part.slice(prefix.length).indexOf(candidate);
       if(start<begin||ordinaryWord(text,start,start+candidate.length))continue;
       const fullText=part.trim().replace(/^(?:(?:le|la|les|the|au|du|à|de)\s+|l['’])/iu,'').trim();
-      found.push({text:candidate,fullText,start,end:start+candidate.length,explicit:/(?:pavillon|bâtiment|complexe|bibliothèque|résidence|building|hall|library|residence)/iu.test(prefix+suffix),complex:/complexe|complex/iu.test(prefix+suffix)});
+      found.push({text:candidate,fullText,start,end:start+candidate.length,explicit:/(?:centre\s+universitaire|pavillon|bâtiment|complexe|bibliothèque|résidence|building|hall|library|residence)/iu.test(prefix+suffix),complex:/complexe|complex/iu.test(prefix+suffix)});
     }
   }
   if(!found.length&&bareBuildingName(text)){
     const fullText=text.trim().replace(/[.?!]+$/u,'').trim();
-    const prefix=fullText.match(/^(?:(?:le|la|les|the)\s+|l['’])?(?:(?:pavillon|bâtiment|complexe(?:\s+sportif)?|bibliothèques?|résidence|building|hall|library|residence)\s+)?/iu)?.[0]||'';
+    const prefix=fullText.match(/^(?:(?:le|la|les|the)\s+|l['’])?(?:(?:centre\s+universitaire|pavillon|bâtiment|complexe(?:\s+sportif)?|bibliothèques?|résidence|building|hall|library|residence)\s+)?/iu)?.[0]||'';
     const rest=fullText.slice(prefix.length);
     const suffix=rest.match(/\s+(?:building|hall|library|residence|complex)$/iu)?.[0]||'';
     const candidate=rest.slice(0,rest.length-suffix.length).trim();
     const start=text.indexOf(fullText)+prefix.length;
-    if(candidate)found.push({text:candidate,fullText,start,end:start+candidate.length,explicit:/(?:pavillon|bâtiment|complexe|bibliothèque|résidence|building|hall|library|residence)/iu.test(prefix+suffix),complex:/complexe|complex/iu.test(prefix+suffix)});
+    if(candidate)found.push({text:candidate,fullText,start,end:start+candidate.length,explicit:/(?:centre\s+universitaire|pavillon|bâtiment|complexe|bibliothèque|résidence|building|hall|library|residence)/iu.test(prefix+suffix),complex:/complexe|complex/iu.test(prefix+suffix)});
   }
   // Une détection du mot « complexe » à l'intérieur d'un nom officiel déjà
   // reconnu ne doit pas créer une deuxième destination incomplète à corriger.
@@ -125,16 +125,22 @@ function rankBuildings(destination:Destination,language:'fr'|'en'){
       let best=Infinity;
       let chosen:BuildingVariant|null=null,chosenErrors=Infinity;
       for(const variant of relevant){
-        const alias=normalizeBuildingKey(variant.text);
+        const stripKind=(value:string)=>value.replace(/^(?:pavillon|bâtiment|bibliothèque|résidence|complexe(?: sportif)?|maison|édifice|building|library|residence)\s+/iu,'').replace(/\s+(?:hall|building|library|residence|complex)$/iu,'');
+        const originalAlias=normalizeBuildingKey(variant.text);
+        const core=stripKind(variant.text);
+        const useCore=variant.kind==='name'&&distance(target,normalizeBuildingKey(core))<distance(target,originalAlias);
+        const selected=useCore?{...variant,text:core,display:stripKind(variant.display)}:variant;
+        const alias=normalizeBuildingKey(selected.text);
         if(variant.kind==='confusion'&&alias===target){best=0;chosen=variant;chosenErrors=0;continue;}
         if(variant.kind==='confusion')continue;
         if(variant.kind==='code'&&alias.length<=4)continue;
-        const errors=distance(target,alias),maxErrors=alias.length<=5?1:Math.min(3,Math.floor(alias.length*.27));
-        if(errors>maxErrors||Math.abs(target.length-alias.length)>maxErrors)continue;
-        const similarity=errors/Math.max(target.length,alias.length);
-        const soundMatch=target.length>=4&&phonetic(target)===phonetic(alias);
+        const compared=target;
+        const errors=distance(compared,alias),maxErrors=alias.length<=5?1:Math.min(3,Math.floor(alias.length*.27));
+        if(errors>maxErrors||Math.abs(compared.length-alias.length)>maxErrors)continue;
+        const similarity=errors/Math.max(compared.length,alias.length);
+        const soundMatch=compared.length>=4&&phonetic(compared)===phonetic(alias);
         const rank=similarity-(soundMatch ? 0.12 : 0);
-        if(rank<best){best=rank;chosen=variant;chosenErrors=errors;}
+        if(rank<best){best=rank;chosen=selected;chosenErrors=errors;}
       }
       const main=building.codes[0],replacement=main==='STM'?'STEM':main==='STE'?'SITE':main;
       return {canonical,rank:best,label:`${replacement} — ${building[language]}`,code:main,variant:chosen,errors:chosenErrors,display:replacement};
@@ -171,7 +177,7 @@ export function correctBuildingNames(text:string,language:'fr'|'en',options:Auto
       return key.includes(normalizeBuildingKey(best.variant!.display));
     });
     const nearName=best.variant.kind==='name'&&alias.length>=(destination.explicit?4:5)
-      && (best.errors===1&&best.rank<=.2||best.errors===2&&alias.length>=8&&best.rank<=.1||supportedByAlternative&&best.errors<=2&&best.rank<=.25);
+      && (best.errors===1&&best.rank<=.2||best.errors===2&&alias.length>=8&&best.rank<=(destination.explicit?.24:.18)||destination.explicit&&best.errors===3&&alias.length>=14&&best.rank<=.2||supportedByAlternative&&best.errors<=2&&best.rank<=.25);
     if(!knownConfusion&&(options.provisional||!nearName))continue;
     // Ne jamais corriger un numéro de phase au profit de l'autre complexe.
     const phase=target.match(/phase(i{1,2}|1|2|un|deux)$/)?.[1];
