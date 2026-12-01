@@ -1008,3 +1008,237 @@ document.addEventListener("DOMContentLoaded", () => {
 
     else transmettre();
 });
+
+// ============================================
+// 16. AVATAR QUI PARLE (RED & GREEN)
+// ============================================
+(function () {
+  const FICHIERS_AVATAR = {
+    red: {
+      idle: "idle-avatar.glb",
+      talking: "Talking animation.glb"
+    },
+    green: {
+      idle: "idle-avatar-green.glb",
+      talking: "Green-Avatar-Talking.glb"
+    }
+  };
+
+  const FADE_MS = 250;
+  let timerRetourRepos = null;
+  let timerSwap = null;
+
+  function lireChoixAvatar() {
+    try {
+      return localStorage.getItem("selectedAvatar") === "green" ? "green" : "red";
+    } catch (e) {
+      return "red";
+    }
+  }
+
+  function chargerModeleAvatar(estEnTrainDeParler) {
+    const avatar = document.getElementById("mainAvatar");
+    if (!avatar) return;
+
+    if (timerSwap) {
+      clearTimeout(timerSwap);
+      timerSwap = null;
+    }
+
+    const choix = lireChoixAvatar();
+    const pair = FICHIERS_AVATAR[choix] || FICHIERS_AVATAR.red;
+    const fichierCible = estEnTrainDeParler ? pair.talking : pair.idle;
+
+    avatar.setAttribute("autoplay", "");
+    avatar.autoplay = true;
+    avatar.style.transition = `opacity ${FADE_MS}ms ease`;
+
+    const srcActuel = avatar.getAttribute("src") || "";
+    if (srcActuel === fichierCible) {
+      avatar.style.opacity = "1";
+      try {
+        if (typeof avatar.play === "function") avatar.play();
+      } catch (e) {}
+      return;
+    }
+
+    // Light dip (0.35 instead of 0) so the transition stays subtle and never blanks out the area
+    avatar.style.opacity = "0.35";
+
+    timerSwap = setTimeout(function () {
+      timerSwap = null;
+      avatar.setAttribute("src", fichierCible);
+
+      const restaurer = function () {
+        try {
+          if (typeof avatar.currentTime === "number") avatar.currentTime = 0;
+          if (typeof avatar.play === "function") avatar.play();
+        } catch (e) {}
+        avatar.style.opacity = "1";
+      };
+
+      avatar.addEventListener("load", restaurer, { once: true });
+      setTimeout(restaurer, 180);
+    }, FADE_MS);
+  }
+
+  function calculerDureeParoleMs(texte) {
+    const nbCaracteres = typeof texte === "string" ? texte.trim().length : 0;
+    return Math.min(12000, Math.max(3000, nbCaracteres * 70));
+  }
+
+  window.avatarParle = function (estEnTrainDeParler, dureeMs) {
+    try {
+      if (timerRetourRepos) {
+        clearTimeout(timerRetourRepos);
+        timerRetourRepos = null;
+      }
+
+      const parle = Boolean(estEnTrainDeParler);
+      chargerModeleAvatar(parle);
+
+      if (parle) {
+        const delai = typeof dureeMs === "number" && dureeMs > 0 ? dureeMs : 5000;
+        timerRetourRepos = setTimeout(function () {
+          timerRetourRepos = null;
+          chargerModeleAvatar(false);
+        }, delai);
+      }
+    } catch (e) {
+      console.error("Erreur window.avatarParle:", e);
+    }
+  };
+
+  window.addEventListener("innova:response", function (event) {
+    const texte = event.detail?.text;
+    if (typeof texte === "string" && texte.trim()) {
+      window.avatarParle(true, calculerDureeParoleMs(texte));
+    }
+  });
+
+  window.addEventListener("innova:message", function () {
+    window.avatarParle(false);
+  });
+
+  window.addEventListener("innova:session-ended", function () {
+    window.avatarParle(false);
+  });
+})();
+
+
+// ============================================
+// 17. ANIMATIONS AU CLIC (WAVE & PUSHUP -> IDLE)
+// ============================================
+(function () {
+  const FICHIERS_CLIC = {
+    red: {
+      idle: "idle-avatar.glb",
+      wave: "wave-red.glb",
+      pushup: "pushup-red.glb"
+    },
+    green: {
+      idle: "idle-avatar-green.glb",
+      wave: "wave-green.glb",
+      pushup: "pushup-green.glb"
+    }
+  };
+
+  // Ordre des animations au clic (alterne wave puis pushup, ou ajoutez d'autres cles)
+  const SEQUENCE_CLIC = ["wave", "pushup"];
+  const DUREE_ANIMATION_CLIC_MS = 6500;
+
+  let indexSequence = 0;
+  let timerRetourRepos = null;
+  let animationClicActive = false;
+
+  function lireChoixAvatar() {
+    try {
+      return localStorage.getItem("selectedAvatar") === "green" ? "green" : "red";
+    } catch (e) {
+      return "red";
+    }
+  }
+
+  function definirModeleSansFondu(fichierCible) {
+    const avatar = document.getElementById("mainAvatar");
+    if (!avatar || !fichierCible) return;
+
+    avatar.style.transition = "none";
+    avatar.style.opacity = "1";
+    avatar.setAttribute("autoplay", "");
+    avatar.autoplay = true;
+
+    if (avatar.getAttribute("src") !== fichierCible) {
+      avatar.setAttribute("src", fichierCible);
+    }
+
+    try {
+      if (typeof avatar.currentTime === "number") avatar.currentTime = 0;
+      if (typeof avatar.play === "function") avatar.play();
+    } catch (e) {}
+  }
+
+  function revenirRepos() {
+    if (timerRetourRepos) {
+      clearTimeout(timerRetourRepos);
+      timerRetourRepos = null;
+    }
+    animationClicActive = false;
+    if (window.innovaAvatarEstEnTrainDeParler) return;
+
+    const choix = lireChoixAvatar();
+    const pair = FICHIERS_CLIC[choix] || FICHIERS_CLIC.red;
+    definirModeleSansFondu(pair.idle);
+  }
+
+  function jouerAnimationAuClic() {
+    // Ne pas couper si l'avatar est deja en train de repondre vocalement
+    if (window.innovaAvatarEstEnTrainDeParler) return;
+
+    if (timerRetourRepos) {
+      clearTimeout(timerRetourRepos);
+      timerRetourRepos = null;
+    }
+
+    const choix = lireChoixAvatar();
+    const pair = FICHIERS_CLIC[choix] || FICHIERS_CLIC.red;
+    const cleAnimation = SEQUENCE_CLIC[indexSequence % SEQUENCE_CLIC.length];
+    indexSequence++;
+
+    const fichierAnimation = pair[cleAnimation] || pair.wave;
+    animationClicActive = true;
+    definirModeleSansFondu(fichierAnimation);
+
+    timerRetourRepos = setTimeout(function () {
+      timerRetourRepos = null;
+      revenirRepos();
+    }, DUREE_ANIMATION_CLIC_MS);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const avatar = document.getElementById("mainAvatar");
+    if (!avatar) return;
+
+    avatar.style.cursor = "pointer";
+    avatar.addEventListener("click", function (event) {
+      event.stopPropagation();
+      jouerAnimationAuClic();
+    });
+  });
+
+  // Si une reponse arrive ou si la session se termine, annule l'animation au clic
+  window.addEventListener("innova:response", function (event) {
+    const texte = event.detail?.text;
+    if (typeof texte === "string" && texte.trim()) {
+      if (timerRetourRepos) {
+        clearTimeout(timerRetourRepos);
+        timerRetourRepos = null;
+      }
+      animationClicActive = false;
+    }
+  });
+
+  window.addEventListener("innova:session-ended", function () {
+    revenirRepos();
+  });
+})();
