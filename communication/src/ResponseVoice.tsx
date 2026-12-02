@@ -39,11 +39,15 @@ export function ResponseVoice({response,language='fr',listening=false,autoRead=t
     speaker.stop();
     if(autoRead&&enabled&&!listening&&reply)void speaker.speak(reply);
   },[key,autoRead,enabled,listening,speaker]);
+  const synchronized=enabled&&autoRead&&!listening;
+  const visibleText=!synchronized||snapshot.error||(snapshot.replyText===reply?.text&&snapshot.status==='idle')?(reply?.text||''):snapshot.replyText===reply?.text?(reply?.text||'').slice(0,snapshot.visibleEnd||0):'';
+  const textRegion=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const el=textRegion.current;if(el)el.scrollTop=el.scrollHeight;},[visibleText]);
   if(!reply)return null;
   const active=snapshot.status==='loading'||snapshot.status==='speaking';
   const play=()=>{if(!listening)void speaker.speak(reply);};
   return <section className="ic-reply" aria-label={lang==='fr'?'Réponse':'Answer'} lang={lang}>
-    {showText&&<div key={key} className="ic-reply-text" role="region" tabIndex={0} aria-label={lang==='fr'?'Texte de la réponse':'Answer text'}>{reply.text}</div>}
+    {showText&&<div className="ic-reply-body"><div ref={textRegion} key={key} className="ic-reply-text" role="region" tabIndex={0} aria-label={lang==='fr'?'Texte de la réponse':'Answer text'} aria-busy={active}>{visibleText||'\u00a0'}</div>{active&&<span className="ic-generating-dots" role="status" aria-label={lang==='fr'?'Réponse en cours de lecture':'Answer is being read'}><i/><i/><i/></span>}</div>}
     <div className="ic-voice-controls">
       <button type="button" disabled={listening} onClick={active?speaker.stop:play} aria-label={lang==='fr'?(active?'Arrêter la lecture':'Lire la réponse'):(active?'Stop reading':'Read the answer')}>
         <svg className="ic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>

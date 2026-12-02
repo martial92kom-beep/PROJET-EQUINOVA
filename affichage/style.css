@@ -53,7 +53,7 @@ html, body { margin: 0; height: 100%; background: #d9d3a8; overflow: hidden; }
 /* Avatar centered on the bed, fades in once loaded */
 model-viewer {
   position: absolute; z-index: 5;
-  left: -4%; top: 3%;
+  left: -5%; top:6%;
   width: 80%; height: 75%;
   background: transparent;
   --poster-color: transparent;

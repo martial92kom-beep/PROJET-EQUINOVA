@@ -447,8 +447,7 @@ const originesAutorisees = [
       rec.startContinuousRecognitionAsync(()=>{
         if(run!==generation.current)return;
         engineStarted=true;if(setupTimer!==undefined)clearTimeout(setupTimer);
-        if(finishing)awaitFinalResults();
-        else controller=createTurnController({silenceMs:speechProfile.pauseMs,onFinish:finish});
+        if(!finishing)controller=createTurnController({silenceMs:speechProfile.pauseMs,onFinish:finish});
       },()=>{if(run===generation.current){setError(language==='fr'?'Impossible de lancer la transcription Azure. Vérifie la connexion puis réessaie.':'Could not start Azure transcription. Check the connection and retry.');stop();}});
     }catch(cause){if(run===generation.current){
       const name=cause instanceof Error?cause.name:'';
@@ -501,11 +500,11 @@ const originesAutorisees = [
     }catch{
       setError(language==='fr'?'Impossible de transmettre la question. Réessayez.':'Could not send the question. Please try again.');return;
     }
-    setText('');setError('');setSpeechConfidence(null);selection.current={start:0,end:0};source.current='keyboard';
+    setError('');setSpeechConfidence(null);selection.current={start:text.length,end:text.length};source.current='keyboard';
   }
   const rows=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm',...(language==='fr'?['éèêàâçùîô']:[]),".,?!'-"];
   const lowConfidence=speechConfidence!==null&&speechConfidence.percent!==null&&speechConfidence.percent<75;
-  return <section className="innova-communication" lang={language} aria-label={t.title}>
+  return <section className={`innova-communication${response||responsePending||responseError?' ic-with-reply':''}${busy?' ic-is-listening':''}`} lang={language} aria-label={t.title}>
     {/*<div className="ic-titlebar">
       <h2>{t.title}</h2>
       <select aria-label={t.language} value={mode} disabled={busy} onChange={event=>{const value=event.target.value as typeof mode;setMode(value);if(value!=='auto')setLanguage(value);}}>
@@ -513,6 +512,9 @@ const originesAutorisees = [
       </select>
     </div>*/}
     <textarea ref={input} rows={3} value={text} placeholder={t.placeholder} aria-label={t.placeholder} aria-busy={busy} readOnly={busy} spellCheck={false} onSelect={remember} onChange={event=>{changeText(event.target.value);selection.current={start:event.target.selectionStart,end:event.target.selectionEnd};}}/>
+    {responsePending&&<div className="ic-answer-pending" role="status"><span>{language==='fr'?'Préparation de la réponse':'Preparing your answer'}</span><span className="ic-generating-dots" aria-hidden="true"><i/><i/><i/></span></div>}
+    {responseError&&<div className="ic-answer-error"><p className="ic-error" role="alert">{responseError}</p>{onRetryResponse&&<button type="button" disabled={responsePending} onClick={onRetryResponse}>{language==='fr'?'Réessayer':'Retry'}</button>}</div>}
+    <ResponseVoice response={response} language={language} listening={busy}/>
     <div className="ic-meta">
       <div className="ic-status" role="status"><span className={busy?'ic-dot ic-active':'ic-dot'}/>{state==='connecting'?t.connecting:state==='listening'?t.listening:state==='finishing'?(language==='fr'?'Finalisation…':'Finalizing…'):t.ready}
         {busy&&micLevel&&<meter className="ic-level" min={-70} max={0} value={micLevel.dbfs} aria-label={language==='fr'?'Niveau du microphone':'Microphone level'}/>}
@@ -536,9 +538,6 @@ const originesAutorisees = [
       <button type="button" className="ic-send" disabled={busy||responsePending||!text.trim()} onClick={send}>{t.send}</button>
     </div>
     {error&&<p className="ic-error" role="alert">{error}</p>}
-    {responsePending&&<p className="ic-voice-status" role="status">{language==='fr'?'Réponse en cours…':'Preparing your answer…'}</p>}
-    {responseError&&<div><p className="ic-error" role="alert">{responseError}</p>{onRetryResponse&&<button type="button" disabled={responsePending} onClick={onRetryResponse}>{language==='fr'?'Réessayer':'Retry'}</button>}</div>}
-    <ResponseVoice response={response} language={language} listening={busy}/>
     {keyboard&&<div ref={panel} className="ic-keyboard" style={{left:position.x,top:position.y}} aria-label={t.keyboard}>
       <div className="ic-keyboard-heading"><div className="ic-handle" onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:position.x,top:position.y};}} onPointerMove={event=>{const d=drag.current;if(!d||d.id!==event.pointerId)return;const r=panel.current!.getBoundingClientRect();setPosition({x:Math.min(Math.max(0,d.left+event.clientX-d.x),Math.max(0,window.innerWidth-r.width)),y:Math.min(Math.max(0,d.top+event.clientY-d.y),Math.max(0,window.innerHeight-r.height))});}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>⠿ {t.drag}</div><button type="button" onClick={centre}>{t.position}</button><button type="button" onClick={()=>setKeyboard(false)}>{t.hide} ×</button></div>
       <div className="ic-keys">{rows.map((row,index)=><div className="ic-key-row" key={index}>{[...row].map(letter=><button type="button" disabled={busy} key={letter} onPointerDown={event=>event.preventDefault()} onClick={()=>key(letter)}>{shift?letter.toUpperCase():letter}</button>)}</div>)}<div className="ic-key-row"><button type="button" disabled={busy} aria-pressed={shift} onClick={()=>setShift(!shift)}>⇧</button><button type="button" className="ic-space" disabled={busy} onPointerDown={event=>event.preventDefault()} onClick={()=>key(' ')}>{t.space}</button><button type="button" disabled={busy} aria-label={language==='fr'?'Supprimer un caractère':'Backspace'} onPointerDown={event=>event.preventDefault()} onClick={()=>key('⌫')}>⌫</button><button type="button" disabled={busy||responsePending||!text.trim()} onClick={send}>{t.send}</button></div></div>
