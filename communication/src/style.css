@@ -92,3 +92,53 @@
 .innova-communication .ic-generating-dots i:nth-child(3){animation-delay:.32s}
 @keyframes ic-answer-dots{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.innova-communication .ic-generating-dots i{animation:none;opacity:.8}}
+
+/* A map uses the same fixed kiosk area as the answer, never a taller page. */
+.innova-communication .ic-map-tabs{display:flex;gap:3px;padding:2px;background:#f5eef0;border-radius:7px;margin:2px 0;height:26px}
+.innova-communication .ic-map-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:0;height:22px;font-size:12px;line-height:16px;padding:2px 8px;border:0;border-radius:5px;background:transparent;color:#765563}
+.innova-communication .ic-map-tabs button[aria-pressed=true]{background:white;color:var(--ic-accent);font-weight:650;box-shadow:0 1px 4px #39132012}
+.innova-communication .ic-map-tabs svg{width:14px;height:14px;flex-shrink:0}
+.innova-communication .ic-map-tab-code{font-size:10px;padding:0 4px;border-radius:4px;background:#8f163610;font-weight:700}
+.innova-communication .ic-map-wait{width:5px;height:5px;border-radius:50%;background:var(--ic-accent);animation:ic-pulse 1s infinite}
+.innova-communication.ic-has-map:not(.ic-map-active)>textarea{height:32px;min-height:32px;padding:4px 8px;line-height:22px}
+.innova-communication.ic-has-map:not(.ic-map-active) .ic-reply-text{height:36px;max-height:36px;font-size:14px;line-height:18px}
+.innova-communication.ic-map-active{padding:6px}
+.innova-communication.ic-map-active>textarea{height:28px;min-height:28px;max-height:28px;resize:none;padding:3px 8px;font-size:13px;line-height:20px;overflow-y:auto}
+.innova-communication.ic-map-active>.ic-meta,.innova-communication.ic-map-active>.ic-actions,.innova-communication .ic-reply[hidden],.innova-communication .ic-map-panel[hidden]{display:none}
+.innova-communication .ic-map-window{height:128px;position:relative;overflow:hidden;border-radius:7px;background:#eef0ec;isolation:isolate}
+.innova-communication .ic-map-window iframe{display:block;border:0;width:100%;height:100%;position:relative;z-index:1}
+.innova-communication .ic-map-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;color:#6f7374;font-size:12px;background:linear-gradient(120deg,#eef0ec,#f8f9f5,#eef0ec);background-size:200%;animation:ic-map-loading 2s ease-in-out infinite}
+.innova-communication .ic-map-placeholder svg{width:20px;height:20px;color:var(--ic-accent)}
+.innova-communication .ic-map-placeholder button{min-height:28px;padding:3px 7px;font-size:12px}
+.innova-communication .ic-map-error,.innova-communication .ic-map-offline{animation:none;flex-wrap:wrap;padding:12px}
+.innova-communication .ic-map-footer{height:24px;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.innova-communication .ic-map-footer a{display:inline-flex;align-items:center;gap:4px;font-size:10px;text-decoration:none;color:var(--ic-accent);min-width:0;line-height:18px}
+.innova-communication .ic-map-footer a:hover{text-decoration:underline}
+.innova-communication .ic-map-place{flex:1}
+.innova-communication .ic-map-place>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.innova-communication .ic-map-code{font-size:9px;font-weight:750;padding:0 4px;border-radius:3px;background:#f5eef0;flex-shrink:0}
+.innova-communication .ic-map-directions{font-weight:650;flex-shrink:0}
+.innova-communication .ic-map-directions svg{width:13px;height:13px}
+.innova-communication .ic-map-footer select{flex:1;width:0;max-width:none;height:22px;min-height:22px;padding:1px 20px 1px 4px;background-position:right 5px center;font-size:10px;border-radius:4px}
+.innova-communication .ic-map-footer a:focus-visible{outline:2px solid var(--ic-accent);outline-offset:1px}
+@keyframes ic-map-loading{50%{background-position:100%}}
+@media(prefers-reduced-motion:reduce){.innova-communication .ic-map-placeholder,.innova-communication .ic-map-wait{animation:none}}
+
+.innova-communication.ic-has-map{max-height:225px;overflow-y:auto;overscroll-behavior:contain}
+
+/* Route focus stays inside the available screen, with no external navigation. */
+.innova-communication .ic-map-place{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:10px;color:var(--ic-accent);line-height:18px}
+.innova-communication button.ic-map-directions{display:inline-flex;align-items:center;gap:4px;min-height:20px;height:20px;padding:1px 4px;border:0;border-radius:4px;background:#f5eef0;color:var(--ic-accent);font-size:10px;line-height:16px;white-space:nowrap}
+.innova-communication.ic-map-focus{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;padding:0;overflow:hidden;border-radius:12px}
+.innova-communication.ic-map-focus>textarea,.innova-communication.ic-map-focus>.ic-map-tabs{display:none}
+.innova-communication.ic-map-focus>.ic-map-panel{display:flex;flex:1;min-height:0;width:100%}
+.innova-communication .ic-route-expanded{display:flex;flex-direction:column;min-height:0;width:100%;height:100%}
+.innova-communication .ic-route-heading{display:flex;align-items:center;gap:8px;height:36px;min-height:36px;padding:3px 6px;background:#fff;border-bottom:1px solid #eadfe3}
+.innova-communication .ic-route-heading button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;min-height:28px;padding:3px 7px;font-size:12px;background:#f6f0f2;border-color:transparent;color:var(--ic-accent);white-space:nowrap}
+.innova-communication .ic-route-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.1}
+.innova-communication .ic-route-title strong{font-size:13px;color:var(--ic-accent)}
+.innova-communication .ic-route-title>span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ic-muted)}
+.innova-communication .ic-route-recenter svg{width:16px;height:16px}
+.innova-communication .ic-route-expanded .ic-map-window{flex:1;min-height:0;height:auto;border-radius:0}
+.innova-communication .ic-route-expanded .ic-map-footer{display:none}
+.innova-communication .ic-route-expanded.ic-has-destinations .ic-map-footer{display:flex;padding:0 6px;height:24px;min-height:24px}

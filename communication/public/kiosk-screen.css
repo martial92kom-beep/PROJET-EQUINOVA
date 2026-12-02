@@ -1,0 +1,164 @@
+/* The existing host loader applies this presentation without replacing team files. */
+html:has(#communication-frame) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body:has(#communication-frame) {
+  --kiosk-gap: clamp(8px, 1.2vmin, 16px);
+  --kiosk-edge: clamp(10px, 1.8vmin, 28px);
+  --kiosk-padding: clamp(12px, 2vmin, 28px);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: var(--kiosk-edge);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: stretch;
+  align-content: stretch;
+  place-items: center;
+}
+
+body:has(#communication-frame) > .container {
+  width: min(100%, 76dvh, 1200px);
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: var(--kiosk-padding);
+  gap: var(--kiosk-gap);
+  border-radius: clamp(16px, 2.5vmin, 32px);
+  overflow: hidden;
+}
+
+body:has(#communication-frame) .header {
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: clamp(8px, 1.5vmin, 24px);
+}
+
+body:has(#communication-frame) .logo { min-width: 0; }
+body:has(#communication-frame) .logo h2 {
+  font-size: clamp(18px, 3vmin, 38px);
+  line-height: 1.25;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+body:has(#communication-frame) .timer-area {
+  width: clamp(108px, 20vmin, 225px);
+  flex-shrink: 0;
+}
+
+body:has(#communication-frame) .timer {
+  min-height: 44px;
+  padding: clamp(8px, 1.2vmin, 16px);
+  font-size: clamp(16px, 2.4vmin, 28px);
+}
+
+body:has(#communication-frame) .main-content.avatar-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Let model-viewer resize its own camera/canvas; never stretch the mascot. */
+body:has(#communication-frame) .main-avatar {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  transform: none;
+}
+
+body:has(#communication-frame) .avatar-overlay {
+  grid-area: 2 / 1;
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: clamp(4px, .7vmin, 10px);
+}
+
+body:has(#communication-frame) .overlay-top-spacer { display: none; }
+body:has(#communication-frame) .overlay-bottom-group {
+  gap: var(--kiosk-gap);
+}
+
+body:has(#communication-frame) :is(.buttons, .bottom, .access-login) {
+  gap: var(--kiosk-gap);
+}
+
+body:has(#communication-frame) :is(.secondary-button, .choice-button, .bottom-action) {
+  touch-action: manipulation;
+  font-size: clamp(15px, 2.2vmin, 28px);
+  line-height: 1.3;
+  min-width: 0;
+}
+
+body:has(#communication-frame) .secondary-button {
+  min-height: clamp(48px, 6vmin, 80px);
+  padding: 10px 12px;
+}
+
+body:has(#communication-frame) .choice-button {
+  min-height: clamp(58px, 7.8vmin, 104px);
+  padding: 8px;
+  gap: 5px;
+}
+
+body:has(#communication-frame) .choice-button i {
+  font-size: clamp(20px, 2.6vmin, 34px);
+}
+
+body:has(#communication-frame) .bottom-action {
+  height: clamp(72px, 9.5vmin, 132px);
+  padding: 8px 4px;
+  gap: clamp(6px, 1vmin, 12px);
+}
+
+body:has(#communication-frame) .bottom-action i {
+  font-size: clamp(24px, 3.2vmin, 42px);
+}
+
+/* Older host markup repeats these controls outside the avatar. Keep one row. */
+body:has(.avatar-stage .bottom) > .bottom,
+body:has(.avatar-stage .access-login) > .access-login,
+body:has(#communication-frame) > .container > :is(.bottom, .access-login),
+body:has(#communication-frame) .avatar-stage > :is(.bottom, .access-login) {
+  display: none;
+}
+
+/* The conversation floats above its button and cannot push the screen down. */
+body:has(#communication-frame) #communication-frame:not([data-innova-map-expanded]) {
+  position: absolute;
+  top: auto !important;
+  bottom: calc(100% + var(--kiosk-gap)) !important;
+  left: 0;
+  right: 0;
+  width: 100% !important;
+  height: clamp(225px, var(--innova-communication-height, 225px), 48dvh) !important;
+  max-height: 48dvh;
+  z-index: 40;
+}
+
+@media (max-height: 850px) {
+  body:has(#communication-frame) { --kiosk-gap: 8px; --kiosk-padding: 12px; }
+  body:has(#communication-frame) .secondary-button { min-height: 48px; font-size: 15px; }
+  body:has(#communication-frame) .choice-button { min-height: 58px; font-size: 14px; }
+  body:has(#communication-frame) .bottom-action { height: 72px; font-size: 14px; }
+}
+
+@media (max-height: 620px) {
+  /* A short laptop viewport stays usable while the portrait kiosk uses all space. */
+  html:has(#communication-frame) { overflow: auto; }
+  body:has(#communication-frame) { overflow: auto; min-height: 620px; }
+}

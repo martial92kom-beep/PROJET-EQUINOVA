@@ -1,0 +1,54 @@
+/* All touch controls stay in the lower part of the existing fixed kiosk. */
+.innova-communication .ic-campus-map{background:#fafbf9;color:#28372f}
+.innova-communication .ic-campus-heading{flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:14px 18px 12px;border-bottom:1px solid #dfe5df;background:linear-gradient(115deg,#fff,#f5f7f3)}
+.innova-communication .ic-campus-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:750;letter-spacing:1.5px;color:#66766d}
+.innova-communication .ic-campus-eyebrow>span{display:inline-block;width:3px;height:3px;border-radius:50%;background:#a1b2a5}
+.innova-communication .ic-campus-title{display:flex;align-items:center;gap:14px;line-height:1}
+.innova-communication .ic-campus-title strong{font-size:29px;font-weight:800;letter-spacing:-.7px;color:#8f1838}
+.innova-communication .ic-campus-origin-code{font-size:24px;font-weight:750;letter-spacing:-.5px;color:#287b74}
+.innova-communication .ic-campus-connection{display:flex;gap:4px;align-items:center}
+.innova-communication .ic-campus-connection i{width:4px;height:4px;border-radius:50%;background:#99c7c2}
+.innova-communication .ic-campus-connection i:last-child{background:#ae6a7f}
+.innova-communication .ic-campus-building-name{font-size:14px;font-weight:500;color:#526358;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.innova-communication .ic-campus-viewport{background:#eaf0ed}
+.innova-communication .ic-campus-three,.innova-communication .ic-campus-canvas,.innova-communication .ic-campus-labels{position:absolute;inset:0}
+.innova-communication .ic-campus-canvas canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.innova-communication .ic-campus-canvas canvas:active{cursor:grabbing}
+.innova-communication .ic-campus-labels{pointer-events:none;overflow:hidden}
+.innova-communication .ic-campus-label-lines{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.innova-communication .ic-campus-label-lines line{stroke:#557966;stroke-width:1.1;stroke-opacity:.7;vector-effect:non-scaling-stroke}
+.innova-communication .ic-campus-label{position:absolute;top:0;left:0;white-space:nowrap;border:1px solid #d1dbd3;border-radius:5px;background:#ffffffd9;box-shadow:0 2px 7px #293d3120;color:#657367;padding:3px 5px;font-size:10px;line-height:1.2;font-weight:700;will-change:transform}
+.innova-communication .ic-campus-origin{font-size:10px;letter-spacing:.2px;background:#f6fffc;color:#1d756b;border:1px solid #69a69a;border-radius:6px;padding:6px 8px;box-shadow:0 3px 9px #20443825}
+.innova-communication .ic-campus-destination{font-size:15px;background:#921e43;color:#fff;border:1px solid #c4718b;border-radius:6px;padding:5px 9px;box-shadow:0 3px 10px #651c3630}
+.innova-communication .ic-campus-hud{pointer-events:none;position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;max-width:calc(100% - 68px);padding:7px 9px;border:1px solid #ffffffb0;border-radius:9px;background:#ffffffde;box-shadow:0 3px 12px #24453212;backdrop-filter:blur(8px);font-size:12px;font-weight:650;line-height:18px;color:#315b51}
+.innova-communication .ic-campus-3d-badge{font-size:11px;line-height:20px;font-weight:800;color:#fff;background:#286b62;padding:0 5px;border-radius:4px;flex-shrink:0}
+.innova-communication .ic-campus-north{pointer-events:none;position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid #ffffffb0;border-radius:8px;background:#ffffffc7;padding:5px 6px;font-size:10px;font-weight:800;color:#53665c}
+.innova-communication .ic-campus-north svg{width:17px;height:18px}
+.innova-communication .ic-campus-guidance{pointer-events:none;position:absolute;left:12px;right:64px;bottom:39px;padding:10px 12px;border:1px solid #ffffffd0;border-radius:10px;background:#fffffff0;backdrop-filter:blur(8px);box-shadow:0 3px 16px #1d483a13;display:flex;flex-direction:column;gap:4px;line-height:1.25}
+.innova-communication .ic-campus-guidance>span:first-child{font-size:13px;font-weight:700;color:#315a50}
+.innova-communication .ic-campus-playback{font-size:11px;color:#6a7b70}
+.innova-communication .ic-campus-guidance small{font-size:11px;color:#82533c}
+.innova-communication .ic-campus-progress{height:3px;border-radius:3px;background:#deebe5;overflow:hidden;margin-top:3px}
+.innova-communication .ic-campus-progress i{height:100%;display:block;border-radius:3px;background:#009eaa;transition:width .18s linear}
+.innova-communication .ic-campus-low-controls{position:absolute;bottom:39px;right:10px;display:flex;flex-direction:column;gap:6px}
+.innova-communication .ic-campus-low-controls button{width:44px;height:44px;min-height:44px;padding:0;border:1px solid #d2ddd5;border-radius:8px;background:#fffffff0;color:#345c50;box-shadow:0 2px 6px #24453212;display:flex;align-items:center;justify-content:center;font-size:24px}
+.innova-communication .ic-campus-low-controls svg{width:18px;height:18px}
+.innova-communication .ic-campus-zoom{display:flex;flex-direction:column;gap:2px}
+.innova-communication .ic-campus-credit{position:absolute;left:10px;right:8px;bottom:5px;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:9px;line-height:12px;color:#53685b;pointer-events:none;text-shadow:0 1px 3px #fff}
+.innova-communication .ic-campus-credit>span:first-child{font-weight:600}
+.innova-communication .ic-campus-bottom{flex-shrink:0;border-top:1px solid #dde5dc;background:#fff;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.innova-communication .ic-campus-toolbar{display:flex;align-items:stretch;gap:7px}
+.innova-communication .ic-campus-toolbar button{min-height:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;border:1px solid #dce4de;border-radius:9px;background:#f7f9f6;color:#486456;font-size:13px;line-height:20px;font-weight:650;white-space:nowrap}
+.innova-communication .ic-campus-toolbar svg{width:18px;height:18px;flex-shrink:0}
+.innova-communication .ic-campus-toolbar .ic-campus-return{min-width:111px;flex:1;background:#8f1838;border-color:#8f1838;color:#fff;box-shadow:0 3px 8px #8f18381c;font-size:15px;font-weight:700}
+.innova-communication .ic-campus-toolbar .ic-campus-return:hover{background:#75112d}
+.innova-communication .ic-campus-toolbar .ic-campus-view,.innova-communication .ic-campus-toolbar .ic-campus-recenter{min-width:44px;width:44px;padding:8px}
+.innova-communication .ic-campus-toolbar button:focus-visible,.innova-communication .ic-campus-low-controls button:focus-visible{outline:3px solid #17766a;outline-offset:2px}
+.innova-communication .ic-campus-bottom select{width:100%;max-width:none;min-height:38px;font-size:13px;padding:7px 28px 7px 9px}
+.innova-communication .ic-campus-fallback{font-size:11px;color:#63776a;text-align:center;line-height:16px}
+.innova-communication .ic-campus-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#fff,#eaf0ed);font-size:14px;color:#4a6e5c;z-index:5}
+.innova-communication .ic-campus-loading-cube{width:36px;height:36px;border:2px solid #8f1838;border-radius:6px;background:#8f183810;transform:rotate(-25deg) skew(10deg,10deg);box-shadow:7px 8px 0 #217a7929;animation:ic-campus-build 1.5s ease-in-out infinite}
+@keyframes ic-campus-build{50%{transform:rotate(-25deg) skew(10deg,10deg) translateY(-7px);box-shadow:12px 15px 0 #217a7918}}
+@media(max-height:420px){.innova-communication .ic-campus-heading{padding:6px 10px;gap:3px}.innova-communication .ic-campus-title strong{font-size:20px}.innova-communication .ic-campus-origin-code{font-size:18px}.innova-communication .ic-campus-eyebrow{display:none}.innova-communication .ic-campus-building-name{font-size:11px}.innova-communication .ic-campus-guidance{display:none}.innova-communication .ic-campus-bottom{padding:5px 7px}.innova-communication .ic-campus-toolbar button{min-height:44px;height:44px}.innova-communication .ic-campus-hud{top:6px;left:6px;padding:4px 6px;font-size:10px}.innova-communication .ic-campus-north{top:6px}.innova-communication .ic-campus-low-controls{bottom:27px}.innova-communication .ic-campus-pause{display:none!important}.innova-communication .ic-campus-credit{font-size:8px;line-height:10px}}
+@media(max-width:360px){.innova-communication .ic-campus-toolbar{gap:4px}.innova-communication .ic-campus-toolbar button{padding:8px;font-size:12px}.innova-communication .ic-campus-toolbar .ic-campus-return{min-width:90px}.innova-communication .ic-campus-replay svg{display:none}.innova-communication .ic-campus-heading{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.innova-communication .ic-campus-loading-cube{animation:none}.innova-communication .ic-campus-progress i{transition:none}}

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as SpeechSDK from 'microsoft-cognitiveservices-speech-sdk';
 import { vocabularyForLanguage } from './speechVocabulary';
 import { readSpeechConfidence } from './speechConfidence';
@@ -13,11 +13,21 @@ import {createSpeechTokenClient} from './speechTokenClient';
 import {createTurnController,summarizeSpeechTurn,previewSpeechTurn,type SpeechSegment} from './speechTurn';
 import {speechProfile} from './speechProfile';
 import {ResponseVoice} from './ResponseVoice';
+import {BuildingMap,MapIcon} from './BuildingMap';
+import {buildingsForMap} from './buildingLocations';
 import {observeEmbeddedLayout} from './embeddedLayout';
 import type {AssistantReply} from './responseSpeech';
 import './style.css';
 
 type Language = 'fr' | 'en';
+
+// Keep a previously accepted local parent across an iframe-only dev reload.
+function communicationParentOrigin():string|null{
+  const allowed=['http://127.0.0.1:5500','http://localhost:5500','http://127.0.0.1:8001','http://localhost:8001','http://127.0.0.1:8002','http://localhost:8002'];
+  try{const origin=new URL(document.referrer).origin;if(allowed.includes(origin)){sessionStorage.setItem('innova:local-parent',origin);return origin;}}catch{}
+  try{const origin=sessionStorage.getItem('innova:local-parent');if(origin&&allowed.includes(origin))return origin;}catch{}
+  return null;
+}
 
 export type CommunicationMessage = {
   text:string;
@@ -44,6 +54,10 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
   const [language,setLanguage]=useState<Language>(initialLanguage);
   const [mode,setMode]=useState<'auto'|Language>('auto');
   const [text,setText]=useState('');
+  const [mapQuestion,setMapQuestion]=useState('');
+  const [mapOpen,setMapOpen]=useState(false);
+  const [mapFocus,setMapFocus]=useState(false);
+  const mapLocations=useMemo(()=>buildingsForMap(mapQuestion,language),[mapQuestion,language]);
   const [speechConfidence,setSpeechConfidence]=useState<{text:string;formatted:string;percent:number|null;alternatives:SpeechAlternative[];language:Language;segmentCount?:number}|null>(null);
   const [micLevel,setMicLevel]=useState<MicrophoneLevel|null>(null);
   const [state,setState]=useState<'idle'|'connecting'|'listening'|'finishing'>('idle');
@@ -69,6 +83,15 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
   const selection=useRef({start:0,end:0});
   const t=labels[language];
   const busy=state!=='idle';
+  const hasMap=mapLocations.length>0;
+  const mapActive=hasMap&&mapOpen&&!busy;
+  useEffect(()=>{
+    if(window.parent===window)return;
+    const origin=communicationParentOrigin();if(!origin)return;
+    const expanded=mapActive&&mapFocus;
+    window.parent.postMessage({type:'innova:map-view',expanded},origin);
+    return()=>{if(expanded)window.parent.postMessage({type:'innova:map-view',expanded:false},origin);};
+  },[mapActive,mapFocus]);
   const buildingSuggestions=speechConfidence?suggestBuildings(speechConfidence.formatted,speechConfidence.language):[];
 
   function stop(){
@@ -118,7 +141,8 @@ export function CommunicationPanel({onMessage,initialLanguage='fr',response,resp
 
     try {
 
-      parentOrigin = new URL(document.referrer).origin;
+      const resolvedOrigin=communicationParentOrigin();if(!resolvedOrigin)return;
+      parentOrigin = resolvedOrigin;
 
     } catch {
 
@@ -200,6 +224,7 @@ const originesAutorisees = [
           // Insérer le texte dans la zone de saisie.
 
           setText(question.text);
+          setMapQuestion('');setMapOpen(false);setMapFocus(false);
 
           setError('');
 
@@ -316,6 +341,7 @@ const originesAutorisees = [
   }
   async function start(){
     if(state!=='idle'||turnIsActive.current)return;
+    setMapOpen(false);
     setError('');setSpeechConfidence(null);setState('connecting');
     setMicLevel(null);committedText.current=text;turnIsActive.current=true;
     window.dispatchEvent(new CustomEvent('innova:voice-stop'));
@@ -479,7 +505,7 @@ const originesAutorisees = [
     setSpeechConfidence({...speechConfidence,formatted:suggestion.replacement});
     source.current='keyboard';
   }
-  function changeText(value:string){setText(value);setSpeechConfidence(null);source.current='keyboard';}
+  function changeText(value:string){setMapQuestion('');setMapOpen(false);setMapFocus(false);setText(value);setSpeechConfidence(null);source.current='keyboard';}
   function finishOrCancel(){if(state==='connecting'||!finishListening.current)stop();else finishListening.current();}
   function remember(){if(input.current)selection.current={start:input.current.selectionStart,end:input.current.selectionEnd};}
   function key(value:string){
@@ -500,11 +526,12 @@ const originesAutorisees = [
     }catch{
       setError(language==='fr'?'Impossible de transmettre la question. Réessayez.':'Could not send the question. Please try again.');return;
     }
+    setMapQuestion(message.text);setMapOpen(buildingsForMap(message.text,language).length>0);setMapFocus(true);setKeyboard(false);
     setError('');setSpeechConfidence(null);selection.current={start:text.length,end:text.length};source.current='keyboard';
   }
   const rows=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm',...(language==='fr'?['éèêàâçùîô']:[]),".,?!'-"];
   const lowConfidence=speechConfidence!==null&&speechConfidence.percent!==null&&speechConfidence.percent<75;
-  return <section className={`innova-communication${response||responsePending||responseError?' ic-with-reply':''}${busy?' ic-is-listening':''}`} lang={language} aria-label={t.title}>
+  return <section className={`innova-communication${response||responsePending||responseError||hasMap?' ic-with-reply':''}${busy?' ic-is-listening':''}${hasMap?' ic-has-map':''}${mapActive?' ic-map-active':''}${mapActive&&mapFocus?' ic-map-focus':''}`} lang={language} aria-label={t.title}>
     {/*<div className="ic-titlebar">
       <h2>{t.title}</h2>
       <select aria-label={t.language} value={mode} disabled={busy} onChange={event=>{const value=event.target.value as typeof mode;setMode(value);if(value!=='auto')setLanguage(value);}}>
@@ -512,9 +539,15 @@ const originesAutorisees = [
       </select>
     </div>*/}
     <textarea ref={input} rows={3} value={text} placeholder={t.placeholder} aria-label={t.placeholder} aria-busy={busy} readOnly={busy} spellCheck={false} onSelect={remember} onChange={event=>{changeText(event.target.value);selection.current={start:event.target.selectionStart,end:event.target.selectionEnd};}}/>
-    {responsePending&&<div className="ic-answer-pending" role="status"><span>{language==='fr'?'Préparation de la réponse':'Preparing your answer'}</span><span className="ic-generating-dots" aria-hidden="true"><i/><i/><i/></span></div>}
-    {responseError&&<div className="ic-answer-error"><p className="ic-error" role="alert">{responseError}</p>{onRetryResponse&&<button type="button" disabled={responsePending} onClick={onRetryResponse}>{language==='fr'?'Réessayer':'Retry'}</button>}</div>}
-    <ResponseVoice response={response} language={language} listening={busy}/>
+    {hasMap&&<div className="ic-map-tabs" role="group" aria-label={language==='fr'?'Afficher la réponse ou la carte':'Show answer or map'}>
+      <button type="button" aria-pressed={!mapActive} onClick={()=>setMapOpen(false)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg>{language==='fr'?'Réponse':'Answer'}{responsePending&&<span className="ic-map-wait" aria-label={language==='fr'?'En préparation':'Preparing'}/>}
+      </button>
+      <button type="button" aria-pressed={mapActive} disabled={busy} onClick={()=>{setMapOpen(true);setKeyboard(false);}}><MapIcon/>{language==='fr'?'Carte':'Map'}<span className="ic-map-tab-code">{mapLocations.length>1?mapLocations.length:mapLocations[0].code}</span></button>
+    </div>}
+    {hasMap&&<div className="ic-map-panel" hidden={!mapActive}><BuildingMap key={mapQuestion} locations={mapLocations} language={language} expanded={mapFocus} active={mapActive} onExpand={()=>setMapFocus(true)} onBack={()=>{setMapFocus(false);setMapOpen(false);}}/></div>}
+    {responsePending&&!mapActive&&<div className="ic-answer-pending" role="status"><span>{language==='fr'?'Préparation de la réponse':'Preparing your answer'}</span><span className="ic-generating-dots" aria-hidden="true"><i/><i/><i/></span></div>}
+    {responseError&&!mapActive&&<div className="ic-answer-error"><p className="ic-error" role="alert">{responseError}</p>{onRetryResponse&&<button type="button" disabled={responsePending} onClick={onRetryResponse}>{language==='fr'?'Réessayer':'Retry'}</button>}</div>}
+    <ResponseVoice response={response} language={language} listening={busy} hidden={mapActive}/>
     <div className="ic-meta">
       <div className="ic-status" role="status"><span className={busy?'ic-dot ic-active':'ic-dot'}/>{state==='connecting'?t.connecting:state==='listening'?t.listening:state==='finishing'?(language==='fr'?'Finalisation…':'Finalizing…'):t.ready}
         {busy&&micLevel&&<meter className="ic-level" min={-70} max={0} value={micLevel.dbfs} aria-label={language==='fr'?'Niveau du microphone':'Microphone level'}/>}
@@ -537,7 +570,7 @@ const originesAutorisees = [
       <button type="button" className="ic-clear" disabled={busy||!text} aria-label={t.clear} title={t.clear} onClick={()=>{changeText('');selection.current={start:0,end:0};}}><svg className="ic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
       <button type="button" className="ic-send" disabled={busy||responsePending||!text.trim()} onClick={send}>{t.send}</button>
     </div>
-    {error&&<p className="ic-error" role="alert">{error}</p>}
+    {error&&!mapActive&&<p className="ic-error" role="alert">{error}</p>}
     {keyboard&&<div ref={panel} className="ic-keyboard" style={{left:position.x,top:position.y}} aria-label={t.keyboard}>
       <div className="ic-keyboard-heading"><div className="ic-handle" onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:position.x,top:position.y};}} onPointerMove={event=>{const d=drag.current;if(!d||d.id!==event.pointerId)return;const r=panel.current!.getBoundingClientRect();setPosition({x:Math.min(Math.max(0,d.left+event.clientX-d.x),Math.max(0,window.innerWidth-r.width)),y:Math.min(Math.max(0,d.top+event.clientY-d.y),Math.max(0,window.innerHeight-r.height))});}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>⠿ {t.drag}</div><button type="button" onClick={centre}>{t.position}</button><button type="button" onClick={()=>setKeyboard(false)}>{t.hide} ×</button></div>
       <div className="ic-keys">{rows.map((row,index)=><div className="ic-key-row" key={index}>{[...row].map(letter=><button type="button" disabled={busy} key={letter} onPointerDown={event=>event.preventDefault()} onClick={()=>key(letter)}>{shift?letter.toUpperCase():letter}</button>)}</div>)}<div className="ic-key-row"><button type="button" disabled={busy} aria-pressed={shift} onClick={()=>setShift(!shift)}>⇧</button><button type="button" className="ic-space" disabled={busy} onPointerDown={event=>event.preventDefault()} onClick={()=>key(' ')}>{t.space}</button><button type="button" disabled={busy} aria-label={language==='fr'?'Supprimer un caractère':'Backspace'} onPointerDown={event=>event.preventDefault()} onClick={()=>key('⌫')}>⌫</button><button type="button" disabled={busy||responsePending||!text.trim()} onClick={send}>{t.send}</button></div></div>

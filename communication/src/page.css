@@ -1,3 +1,24 @@
 body{margin:0;background:#f4f3ef}#root{padding:24px 16px;box-sizing:border-box;min-height:100dvh}@media(max-width:480px){#root{padding:12px 8px}}
 html[data-communication-embedded] body{background:transparent}
 html[data-communication-embedded] #root{padding:0;min-height:0}
+html[data-communication-embedded] .innova-communication{max-width:none}
+
+/* Large portrait kiosk: readable text and touch controls in the same fixed frame. */
+@media(min-width:700px){
+  html[data-communication-embedded] .innova-communication:not(.ic-map-focus){padding:18px;font-size:22px;max-height:none;overflow:visible}
+  html[data-communication-embedded] .innova-communication h2{font-size:24px}
+  html[data-communication-embedded] .innova-communication select{max-width:250px;font-size:20px;min-height:54px}
+  html[data-communication-embedded] .innova-communication textarea{font-size:24px;min-height:94px}
+  html[data-communication-embedded] .innova-communication .ic-actions button{min-height:54px;font-size:20px;padding:10px 16px}
+  html[data-communication-embedded] .innova-communication .ic-status{font-size:18px}
+  html[data-communication-embedded] .innova-communication.ic-with-reply>textarea{height:60px;min-height:60px;max-height:80px;font-size:22px;line-height:30px}
+  html[data-communication-embedded] .innova-communication.ic-with-reply .ic-reply-text{height:150px;max-height:150px;font-size:22px;line-height:30px}
+  html[data-communication-embedded] .innova-communication.ic-with-reply .ic-voice-controls button{min-height:44px;font-size:18px}
+  html[data-communication-embedded] .innova-communication.ic-with-reply .ic-voice-enabled{min-height:44px;font-size:18px}
+  html[data-communication-embedded] .innova-communication .ic-confidence>summary{font-size:16px}
+  html[data-communication-embedded] .innova-communication .ic-error{font-size:18px}
+  html[data-communication-embedded] .innova-communication .ic-map-tabs{height:40px}
+  html[data-communication-embedded] .innova-communication .ic-map-tabs button{height:36px;min-height:36px;font-size:18px}
+}
+html:has(.ic-map-focus),html:has(.ic-map-focus) body{overflow:hidden}
+html:has(.ic-map-focus) #root{padding:0;min-height:0}

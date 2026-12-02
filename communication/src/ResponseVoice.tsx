@@ -3,13 +3,13 @@ import {createReplySpeaker,readAssistantReply,type AssistantReply,type ReplyLang
 import {azureReplyVoiceRuntime} from './responseSpeechAzure';
 import './style.css';
 
-export type ResponseVoiceProps={response?:AssistantReply|null;language?:ReplyLanguage;listening?:boolean;autoRead?:boolean;showText?:boolean};
+export type ResponseVoiceProps={response?:AssistantReply|null;language?:ReplyLanguage;listening?:boolean;autoRead?:boolean;showText?:boolean;hidden?:boolean};
 const errors:Record<ReplyLanguage,Record<VoiceErrorCode,string>>={
   fr:{connection:'Lecture indisponible. Vérifiez la connexion Azure puis réessayez.',authentication:'Accès vocal refusé. Vérifiez la configuration Azure du serveur.',quota:'Limite Azure atteinte. Patientez puis réessayez.',playback:'Lecture audio impossible. Vérifiez la sortie audio puis réessayez.',autoplay:'Cliquez sur « Lire » pour autoriser la lecture.',unsupported:'Lecture indisponible dans ce navigateur.',empty:'Aucun texte à lire.', 'too-long':'Réponse trop longue pour une seule lecture. Le texte reste affiché.'},
   en:{connection:'Speech unavailable. Check the Azure connection and retry.',authentication:'Speech access denied. Check the server’s Azure configuration.',quota:'Azure limit reached. Wait and retry.',playback:'Audio playback failed. Check the audio output and retry.',autoplay:'Click “Read” to enable playback.',unsupported:'Audio playback is unavailable in this browser.',empty:'No text to read.','too-long':'This response is too long for a single playback. The text remains available.'}
 };
 
-export function ResponseVoice({response,language='fr',listening=false,autoRead=true,showText=true}:ResponseVoiceProps){
+export function ResponseVoice({response,language='fr',listening=false,autoRead=true,showText=true,hidden=false}:ResponseVoiceProps){
   const [received,setReceived]=useState<AssistantReply|null>(null);
   const [enabled,setEnabled]=useState(true);
   const [speaker]=useState(()=>createReplySpeaker(azureReplyVoiceRuntime));
@@ -46,7 +46,7 @@ export function ResponseVoice({response,language='fr',listening=false,autoRead=t
   if(!reply)return null;
   const active=snapshot.status==='loading'||snapshot.status==='speaking';
   const play=()=>{if(!listening)void speaker.speak(reply);};
-  return <section className="ic-reply" aria-label={lang==='fr'?'Réponse':'Answer'} lang={lang}>
+  return <section hidden={hidden} className="ic-reply" aria-label={lang==='fr'?'Réponse':'Answer'} lang={lang}>
     {showText&&<div className="ic-reply-body"><div ref={textRegion} key={key} className="ic-reply-text" role="region" tabIndex={0} aria-label={lang==='fr'?'Texte de la réponse':'Answer text'} aria-busy={active}>{visibleText||'\u00a0'}</div>{active&&<span className="ic-generating-dots" role="status" aria-label={lang==='fr'?'Réponse en cours de lecture':'Answer is being read'}><i/><i/><i/></span>}</div>}
     <div className="ic-voice-controls">
       <button type="button" disabled={listening} onClick={active?speaker.stop:play} aria-label={lang==='fr'?(active?'Arrêter la lecture':'Lire la réponse'):(active?'Stop reading':'Read the answer')}>
