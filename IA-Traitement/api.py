@@ -6,6 +6,16 @@ from moteur_rag_v3 import ask_kiosk
 
 app = FastAPI()
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # À restreindre à ton domaine Hostinger une fois l'URL en ligne
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # autoriser module communication à interroger l'API
 app.add_middleware(
     CORSMiddleware,
