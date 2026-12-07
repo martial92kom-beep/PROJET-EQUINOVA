@@ -1,8 +1,8 @@
 _# EquiNOVA (uOttawa X Innova)
 
 Holographic AI chatbot for the University of Ottawa campus. A friendly
-animated mascot answers campus questions in French and English.
-Project for GNG 1503 (Génie de la conception).
+animated mascot answers campus questions in French and English. Chatbot holographique doté d’une intelligence artificielle pour le campus de l’Université d’Ottawa. Une mascotte animée et sympathique répond aux questions concernant le campus, en français et en anglais.
+Projet réalisé dans le cadre du cours GNG 1503 (Génie de la conception).
 
 ## Structure du projet
 
